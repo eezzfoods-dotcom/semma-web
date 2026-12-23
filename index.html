@@ -76,7 +76,7 @@ button.seat{cursor:pointer}button.seat .ring{animation:glow .7s infinite alterna
 .slot{display:block;width:calc(var(--cw)*.88);height:calc(var(--cw)*1.25);border-radius:9px;border:2px dashed #ffffff40}
 .hand{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:16px}
 .hrow{display:flex;justify-content:center;width:100%;container-type:inline-size}
-.hrow .card+.card{margin-left:min(calc(var(--w)*-.3),calc((100cqw - var(--w)*var(--n))/(var(--n) - 1)))}
+.hrow .card+.card{margin-left:min(4px,calc((100cqw - var(--w)*var(--n))/(var(--n) - 1)))}
 button.card{cursor:pointer}
 button.card:hover:not(.dim),button.card:focus-visible{transform:translateY(-12px)}
 .card.sel{transform:translateY(-20px)!important;box-shadow:0 0 0 3px var(--gold),0 10px 20px #000a}
@@ -193,7 +193,7 @@ button.chit{cursor:pointer}button.chit:hover{transform:rotate(var(--r,0deg)) tra
 .t5{background:radial-gradient(circle at 50% 0,#6a9ad888,#0000 60%),linear-gradient(150deg,#2a3448,#0b0e16)}
 .live{max-width:1240px;margin:0 auto;padding:4px max(16px,4vw) 36px}
 .live h2{font:400 28px Marcellus,serif;margin:0 0 10px}
-@media(max-width:640px){.stage{min-height:490px}.mid{top:68%}.info{order:9;width:100%}.hero{grid-template-columns:1fr}.fan{height:200px}.fan .card{--w:100px}}
+@media(max-width:640px){.stage{min-height:490px}.ring{width:46px}.plate{font-size:12px;padding:1px 8px}.stage+.msg{margin:6px 0 10px;font-size:15px}.mid{top:68%}.info{order:9;width:100%}.hero{grid-template-columns:1fr}.fan{height:200px}.fan .card{--w:100px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -201,7 +201,7 @@ button.chit{cursor:pointer}button.chit:hover{transform:rotate(var(--r,0deg)) tra
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Semma">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <script src="supabase.js"></script>
 <script src="semma-room.js"></script>
 <script src="semma-account.js"></script>
@@ -658,7 +658,7 @@ const close=()=>{$('#ov').hidden=true};
 const backs=n=>`<span class="fanb">${'<i></i>'.repeat(Math.min(n,4))}</span>`;
 function rows(items,step){const W=Math.min(innerWidth,1240)-40,cw=Math.min(92,Math.max(54,innerWidth*.11)),per=Math.max(1,Math.floor((W-cw)/(cw*step))+1),R=Math.ceil(items.length/per),k=Math.ceil(items.length/R);let h='';
   for(let i=0;i<items.length;i+=k){const sl=items.slice(i,i+k);h+=`<div class="hrow" style="--n:${sl.length}">${sl.join('')}</div>`}return `<div class="hand">${h}</div>`}
-function seatPos(p){const n=T.names.length,b=T.me<0?0:T.me,k=(p-b+n)%n;if(!k)return null;const deg=n===2?90:160-140*(k-1)/(n-2),t=deg*Math.PI/180;return{x:Math.min(88,Math.max(12,50+47*Math.cos(t))),y:55-42*Math.sin(t)}}
+function seatPos(p){const n=T.names.length,b=T.me<0?0:T.me,k=(p-b+n)%n;if(!k)return null;const deg=n===2?90:160-140*(k-1)/(n-2),t=deg*Math.PI/180;return{x:Math.min(88,Math.max(12,50+47*Math.cos(t))),y:58-40*Math.sin(t)}}
 function toward(p){const q=seatPos(p);if(!q)return{x:50,y:74,fx:0,fy:160};return{x:50+(q.x-50)*.45,y:55+(q.y-55)*.5,fx:(q.x-50)*6,fy:(q.y-55)*6}}
 function seatHTML(p,info,static_){const say=T.st?.say?.[p],tag=info.a?`button type="button" data-a="${info.a}" data-v="${p}"`:'div',q=static_?null:seatPos(p);
   return `<${tag} class="seat${info.on?' on':''}${info.out?' out':''}${q?'':' mine'}"${q?` style="left:${q.x}%;top:${q.y}%"`:''}><span class="ring">${avatar(p)}</span><span class="plate"><b>${nm(p)}${T.st?.bots?.[p]&&!T.solo?' · computer':''}</b>${info.sub||''}</span>${info.x?`<span class="x">${info.x}</span>`:''}${say?`<span class="say">${esc(say)}</span>`:''}</${info.a?'button':'div'}>`}

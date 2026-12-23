@@ -224,7 +224,7 @@ button.chit{cursor:pointer}button.chit:hover{transform:rotate(var(--r,0deg)) tra
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const now=()=>Date.now(),sum=a=>a.reduce((x,y)=>x+y,0),range=n=>[...Array(n).keys()];
+let clockShift=0;const now=()=>Date.now()+clockShift,sum=a=>a.reduce((x,y)=>x+y,0),range=n=>[...Array(n).keys()];
 const RK='A23456789TJQK',SU='shdc',SYM={s:'♠',h:'♥',d:'♦',c:'♣'},SN={s:'spades',h:'hearts',d:'diamonds',c:'clubs'};
 const OK=/^([shdc][A2-9TJQK]|jj)$/;
 const P=c=>c==='jj'?{s:'j',r:0}:{s:c[0],r:RK.indexOf(c[1])+1};
@@ -296,18 +296,26 @@ function gOpts(S,p){const h=S.hands[p];if(!S.led)return S.first?h.filter(c=>c===
 const Gadha={title:'Gadha',seats:[4,4],
   desc:'Follow suit, dodge the thulla, and don\'t be the last donkey holding cards.',
   rules:'<ul><li>All 52 cards are dealt to 4 players. Whoever holds the A♠ leads it.</li><li>Follow the suit that was led if you can. If everyone follows, the cards are thrown away and the highest card leads next.</li><li>If you cannot follow, play any card: a <b>thulla</b>. The round stops and the player with the highest card of the led suit picks up every card played.</li><li>Empty your hand to be safe. The last player holding cards is the <b>Gadha</b>.</li></ul>',
-  init(){const d=deck(),S={hands:[],safe:[],first:true,wait:0,msg:null};for(let i=0;i<4;i++)S.hands.push(sortH(d.slice(i*13,i*13+13)));S.leader=S.hands.findIndex(h=>h.includes('sA'));gStart(S);return S},
+  init(){const d=deck(),S={hands:[],safe:[],first:true,wait:0,msg:null,void:[[],[],[],[]],gone:{s:0,h:0,d:0,c:0}};for(let i=0;i<4;i++)S.hands.push(sortH(d.slice(i*13,i*13+13)));S.leader=S.hands.findIndex(h=>h.includes('sA'));gStart(S);return S},
   need:S=>S.over||S.wait?-1:S.turn,
   act(S,p,a){if(!a||p!==Gadha.need(S)||!gOpts(S,p).includes(a.c))return false;
     const h=S.hands[p];h.splice(h.indexOf(a.c),1);S.trick.push([p,a.c]);S.msg=null;
-    if(!S.led)S.led=a.c[0];else if(a.c[0]!==S.led)S.broke=true;
+    if(!S.led)S.led=a.c[0];else if(a.c[0]!==S.led){S.broke=true;if(S.void&&!S.void[p].includes(S.led))S.void[p].push(S.led)}
     if(S.broke||S.trick.length===S.order.length)S.wait=now()+(S.broke?1600:1100);else S.turn=S.order[S.trick.length];return true},
   step(S){S.wait=0;const hi=S.trick.filter(t=>t[1][0]===S.led).sort((a,b)=>v14(b[1])-v14(a[1]))[0][0];
-    if(S.broke){S.hands[hi].push(...S.trick.map(t=>t[1]));sortH(S.hands[hi]);S.msg={k:'pick',p:hi,n:S.trick.length}}else S.msg={k:'clean',p:hi};
+    if(S.broke){S.hands[hi].push(...S.trick.map(t=>t[1]));sortH(S.hands[hi]);S.msg={k:'pick',p:hi,n:S.trick.length}}else{S.msg={k:'clean',p:hi};if(S.gone)S.gone[S.led]+=S.trick.length}
     S.hands.forEach((h,i)=>{if(!h.length&&!S.safe.includes(i))S.safe.push(i)});S.first=false;S.leader=hi;gStart(S)},
-  bot(S,p){const o=gOpts(S,p),lo=a=>a.reduce((m,c)=>v14(c)<v14(m)?c:m),hi=a=>a.reduce((m,c)=>v14(c)>v14(m)?c:m);
-    if(!S.led)return{c:lo(o)};if(o[0][0]!==S.led)return{c:hi(o)};
-    const top=Math.max(...S.trick.filter(t=>t[1][0]===S.led).map(t=>v14(t[1]))),u=o.filter(c=>v14(c)<top);return{c:u.length?hi(u):hi(o)}},
+  bot(S,p){const o=gOpts(S,p),v=v14,lo=a=>a.reduce((m,c)=>v(c)<v(m)?c:m),hi=a=>a.reduce((m,c)=>v(c)>v(m)?c:m);
+    const rivals=S.order.filter(q=>q!==p),after=S.order.slice(S.order.indexOf(p)+1),vd=S.void||[[],[],[],[]];
+    if(!S.led){if(o.length===1)return{c:o[0]};
+      // lead the suit rivals are most likely to follow: nobody known to be out of it, most of it still with them
+      const out=s=>13-(S.gone?.[s]||0)-S.hands[p].filter(c=>c[0]===s).length,risk=s=>rivals.filter(q=>vd[q].includes(s)).length*20-out(s);
+      const suits=[...new Set(o.map(c=>c[0]))].sort((a,b)=>risk(a)-risk(b));return{c:lo(o.filter(c=>c[0]===suits[0]))}}
+    if(o[0][0]!==S.led)return{c:hi(o)}; // thulla: throw your biggest card
+    const top=Math.max(...S.trick.filter(t=>t[1][0]===S.led).map(t=>v(t[1])));
+    if(!after.length&&!S.broke)return{c:hi(o)}; // last to play on a clean trick: the cards are thrown away, so dump the biggest
+    const u=o.filter(c=>v(c)<top);return{c:u.length?hi(u):hi(o)}},
+
   view(S,me){
     const need=Gadha.need(S),opts=need===me&&me>=0?gOpts(S,me):null;let msg='';
     if(S.wait&&S.trick.length){const hi=S.trick.filter(t=>t[1][0]===S.led).sort((a,b)=>v14(b[1])-v14(a[1]))[0][0];msg=S.broke?`Thulla! ${nm(hi)} must pick up all ${S.trick.length} cards.`:'Clean round. These cards are thrown away.'}
@@ -356,7 +364,9 @@ function bestDiscard(hand,W,keep){
   const seen=new Set();let best=null;
   hand.forEach((c,i)=>{if(c===keep||isW(c,W)||seen.has(c))return;seen.add(c);
     const A=arrange(hand.filter((_,j)=>j!==i),W),val=P(c).r===1||P(c).r>10?10:P(c).r;
-    if(!best||A.pts<best.pts||(A.pts===best.pts&&val>best.val))best={i,pts:A.pts,valid:A.valid,val}});
+    // tie-break: keep cards that are close to a sequence (same suit, 1-2 apart) or a set (same rank)
+    const {s,r}=P(c),con=hand.filter((d,j)=>j!==i&&d!=='jj'&&(P(d).r===r?P(d).s!==s:P(d).s===s&&Math.abs(P(d).r-r)<=2)).length;
+    if(!best||A.pts<best.pts||(A.pts===best.pts&&(con<best.con||(con===best.con&&val>best.val))))best={i,pts:A.pts,valid:A.valid,val,con}});
   return best||{i:hand.findIndex(c=>c!==keep),pts:80,valid:false};
 }
 const Rummy={title:'Rummy',seats:[2,4],
@@ -372,10 +382,10 @@ const Rummy={title:'Rummy',seats:[2,4],
       h.push(c);S.phase='discard';S.msg={p,k:a.from==='disc'?'took':'drew',c:a.from==='disc'?c:null};return true}
     if(S.phase==='discard'&&(a.t==='drop'||a.t==='declare')){const i=a.i|0;if(i<0||i>=h.length)return false;
       if(a.t==='declare'){const rest=h.filter((_,j)=>j!==i),A=arrange(rest,S.W);if(!(A.valid&&A.pts===0))return false;S.disc.push(h[i]);S.hands[p]=rest;S.over={w:p};return true}
-      const c=h.splice(i,1)[0];S.disc.push(c);S.phase='draw';S.took=null;S.msg={p,k:'drop',c};S.turn=(p+1)%S.hands.length;return true}
+      if(S.took&&h[i]===S.took)return false;const c=h.splice(i,1)[0];S.disc.push(c);S.phase='draw';S.took=null;S.msg={p,k:'drop',c};S.turn=(p+1)%S.hands.length;return true}
     return false},
   bot(S,p){const h=S.hands[p];
-    if(S.phase==='draw'){const top=S.disc[S.disc.length-1],base=arrange(h,S.W).pts,take=top&&(isW(top,S.W)||bestDiscard([...h,top],S.W,top).pts<base);return{t:'draw',from:take?'disc':'stock'}}
+    if(S.phase==='draw'){const top=S.disc[S.disc.length-1],take=top&&(isW(top,S.W)||bestDiscard([...h,top],S.W,top).pts<arrange(h,S.W).pts);return{t:'draw',from:take?'disc':'stock'}}
     const r=bestDiscard(h,S.W,S.took);return{t:r.pts===0&&r.valid?'declare':'drop',i:r.i}},
   view(S,me,ui){
     const need=Rummy.need(S),mine=need===me&&me>=0,h=me>=0?S.hands[me]:[],top=S.disc[S.disc.length-1],draw=mine&&S.phase==='draw',disc=mine&&S.phase==='discard';
@@ -388,7 +398,7 @@ const Rummy={title:'Rummy',seats:[2,4],
       seat:p=>({sub:`${S.hands[p].length} cards`,x:backs(S.hands[p].length),on:need===p}),
       center:`<div class="mid"><div class="pile">${card(null,draw?{a:'draw',v:'stock',cls:'md'}:{cls:'md'})}Stock ${S.ns??S.stock.length}</div><div class="pile">${card(S.wild,{cls:'sm'})}Wild: ${RN(S.W)}</div><div class="pile">${top?card(top,draw?{a:'draw',v:'disc',cls:'md'}:{cls:'md'}):'<span class="slot"></span>'}Open pile</div></div>`,
       hand:A?`<div class="grps">${A.groups.map(g=>`<div class="grp ok"><div class="row">${g.cards.map(x=>card(x.c,o(x))).join('')}</div><small>${lab(g)}</small></div>`).join('')}${A.rest.length?`<div class="grp"><div class="row">${A.rest.map(x=>card(x.c,o(x))).join('')}</div><small>Unmatched</small></div>`:''}</div>`:'',
-      acts:(A?`<span class="chip">Your points ${A.pts}</span>`:'')+(disc?`<button class="btn r" type="button" data-a="drop" ${ui.sel==null?'disabled':''}>Discard</button><button class="btn p" type="button" data-a="declare" ${canDec?'':'disabled'}>Declare</button>`:'')}},
+      acts:(A?`<span class="chip">Your points ${A.pts}</span>`:'')+(disc?`<button class="btn r" type="button" data-a="drop" ${ui.sel==null||(S.took&&h[ui.sel]===S.took)?'disabled':''}>${S.took&&h[ui.sel]===S.took?'Can\'t throw back the card you took':'Discard'}</button><button class="btn p" type="button" data-a="declare" ${canDec?'':'disabled'}>Declare</button>`:'')}},
   over(S,me){const w=S.over.w;return{win:w===me,title:w===me?'Rummy! You declared.':`${nm(w)} declared`,
     body:S.hands.map((h,p)=>{const a=arrange(h,S.W);return `<h3>${nm(p)}: ${p===w?0:a.pts} points</h3><div class="grps">${a.groups.map(g=>`<div class="grp ok"><div class="row">${g.cards.map(x=>card(x.c,{cls:'sm'})).join('')}</div></div>`).join('')}${a.rest.length?`<div class="grp"><div class="row">${a.rest.map(x=>card(x.c,{cls:'sm'})).join('')}</div></div>`:''}</div>`}).join('')}}
 };
@@ -419,7 +429,7 @@ function pNew(S){const n=S.chips.length;S.out=S.chips.map(c=>c<=0);const alive=r
   if(alive.length<=1||(S.bots&&alive.every(i=>S.bots[i]))){S.over=1;S.wait=0;return}
   S.hand++;S.deck=deck();S.board=[];S.show=false;S.say=[];S.res=null;S.phase='bet';S.wait=0;S.pend=null;
   S.hole=S.out.map(o=>o?[]:[S.deck.pop(),S.deck.pop()]);S.bet=Array(n).fill(0);S.total=Array(n).fill(0);S.folded=S.out.slice();S.allin=Array(n).fill(false);S.acted=Array(n).fill(false);
-  S.dealer=pnx(S,S.dealer);const sb=pnx(S,S.dealer),bb=pnx(S,sb);pPost(S,sb,SB);S.say[sb]='Small blind';pPost(S,bb,BB);S.say[bb]='Big blind';S.cur=BB;pAdv(S,bb)}
+  S.dealer=pnx(S,S.dealer);const sb=alive.length===2?S.dealer:pnx(S,S.dealer),bb=pnx(S,sb);S.minr=BB;pPost(S,sb,SB);S.say[sb]='Small blind';pPost(S,bb,BB);S.say[bb]='Big blind';S.cur=BB;pAdv(S,bb)}
 function pAdv(S,from){const n=S.chips.length,live=range(n).filter(i=>!S.folded[i]);
   if(live.length<=1){S.wait=now()+600;S.pend='show';return}
   const can=live.filter(i=>!S.allin[i]);
@@ -441,26 +451,34 @@ const Poker={title:'Poker',seats:[4,6],
   act(S,p,a){if(!a||p!==Poker.need(S))return false;const toCall=S.cur-S.bet[p];
     if(a.t==='fold'){S.folded[p]=true;S.say[p]='Fold'}
     else if(a.t==='call'){const x=Math.min(toCall,S.chips[p]);pPost(S,p,x);S.say[p]=S.allin[p]?'All-in':x?'Call':'Check'}
-    else if(a.t==='raise'){const max=S.bet[p]+S.chips[p];let to=Math.min(Math.floor(+a.to||0),max);to=Math.max(to,Math.min(S.cur+BB,max));if(to<=S.cur&&to<max)return false;
-      pPost(S,p,to-S.bet[p]);if(S.bet[p]>S.cur){S.cur=S.bet[p];S.acted=S.acted.map((x,i)=>i===p?x:false)}S.say[p]=S.allin[p]?'All-in':'Raise '+S.bet[p]}
+    else if(a.t==='raise'){const max=S.bet[p]+S.chips[p];let to=Math.min(Math.floor(+a.to||0),max);to=Math.max(to,Math.min(S.cur+(S.minr||BB),max));if(to<=S.cur&&to<max)return false;
+      pPost(S,p,to-S.bet[p]);if(S.bet[p]>S.cur){S.minr=Math.max(S.minr||BB,S.bet[p]-S.cur);S.cur=S.bet[p];S.acted=S.acted.map((x,i)=>i===p?x:false)}S.say[p]=S.allin[p]?'All-in':'Raise '+S.bet[p]}
     else return false;
     S.acted[p]=true;pAdv(S,p);return true},
   step(S){const pd=S.pend;S.wait=0;S.pend=null;
     if(pd==='next')return pNew(S);if(pd==='show')return pShow(S);
-    const n=S.chips.length;S.bet=Array(n).fill(0);S.cur=0;S.acted=Array(n).fill(false);S.say=[];
+    const n=S.chips.length;S.bet=Array(n).fill(0);S.cur=0;S.minr=BB;S.acted=Array(n).fill(false);S.say=[];
     const live=range(n).filter(i=>!S.folded[i]);if(live.length<=1||S.board.length===5)return pShow(S);
     S.board.push(...S.deck.splice(0,S.board.length?1:3));
     if(live.filter(i=>!S.allin[i]).length<2){S.wait=now()+1000;S.pend='street';return}
     pAdv(S,S.dealer)},
-  bot(S,p){const toCall=S.cur-S.bet[p],live=S.folded.filter(f=>!f).length,eq=equity(S.hole[p],S.board,live-1),pot=sum(S.total),odds=toCall/(pot+toCall),r=Math.random();
-    if((eq>.7||(eq>.52&&r<.3)||r<.04)&&S.chips[p]>toCall)return{t:'raise',to:S.cur+Math.max(BB,Math.round(pot*(.5+r*.6)/10)*10)};
-    if(!toCall)return{t:'call'};if(eq>=odds*1.1||(toCall<=BB&&eq>.22))return{t:'call'};return{t:'fold'}},
+  bot(S,p){const toCall=S.cur-S.bet[p],opp=S.folded.filter(f=>!f).length-1,street=S.board.length,stack=S.chips[p],mr=S.minr||BB;
+    const eq=equity(S.hole[p],S.board,opp,street===5?200:120),pot=sum(S.total),odds=toCall/(pot+toCall),r=Math.random(),edge=eq*(opp+1);// edge>1: better than a fair share
+    const raise=f=>({t:'raise',to:S.cur+Math.max(mr,Math.round(pot*f/10)*10)});
+    if(stack<=toCall)return{t:eq>=odds?'call':'fold'};// calling puts us all-in
+    if(edge>1.8&&eq>.5)return raise(street===5&&eq>.85?1.2:.6+r*.4);// strong hand: raise for value
+    if(!toCall){if(edge>1.3&&r<.6)return raise(.5+r*.3);
+      if(opp<=2&&street>=3&&r<.12)return raise(.5);// a rare bluff, only after the flop against one or two players
+      return{t:'call'}}
+    if(eq>=odds*1.05)return edge>1.5&&r<.25&&S.cur<stack/2?raise(.7):{t:'call'};
+    if(street===0&&toCall<=BB&&edge>.9)return{t:'call'};
+    return{t:'fold'}},
   view(S,me,ui){
     const need=Poker.need(S),mine=need===me&&me>=0,pot=sum(S.total);
     const res=S.res&&S.res.map(r=>`${r.w.map(nm).join(' & ')} won ${r.amt}${r.h!=null?' with '+HN[r.h].toLowerCase():''}`).join(' · ');
     let acts='';
-    if(mine){const toCall=S.cur-S.bet[me],max=S.bet[me]+S.chips[me],min=Math.min(S.cur+BB,max),rv=Math.min(max,Math.max(min,ui.raise||min));
-      acts=`<button class="btn" type="button" data-a="fold">Fold</button><button class="btn" type="button" data-a="call">${toCall?`Call ${Math.min(toCall,S.chips[me])}`:'Check'}</button>${max>S.cur+BB?`<input type="range" id="rz" aria-label="Raise to" min="${min}" max="${max}" step="10" value="${rv}"><button class="btn r" type="button" data-a="raise">Raise to <span id="rzv">${rv}</span></button>`:''}<button class="btn p" type="button" data-a="allin">All-in ${S.chips[me]}</button>`}
+    if(mine){const toCall=S.cur-S.bet[me],max=S.bet[me]+S.chips[me],min=Math.min(S.cur+(S.minr||BB),max),rv=Math.min(max,Math.max(min,ui.raise||min));
+      acts=`<button class="btn" type="button" data-a="fold">Fold</button><button class="btn" type="button" data-a="call">${toCall?`Call ${Math.min(toCall,S.chips[me])}`:'Check'}</button>${max>S.cur+(S.minr||BB)?`<input type="range" id="rz" aria-label="Raise to" min="${min}" max="${max}" step="10" value="${rv}"><button class="btn r" type="button" data-a="raise">Raise to <span id="rzv">${rv}</span></button>`:''}<button class="btn p" type="button" data-a="allin">All-in ${S.chips[me]}</button>`}
     const hn=me>=0&&S.board.length>=3&&!S.folded[me]?HN[hcat(best7(S.hole[me].concat(S.board)))]:'';
     return{msg:S.phase==='show'?res+'.':mine?(S.cur-S.bet[me]?`${S.cur-S.bet[me]} to call.`:'Your move.'):need>=0?`${nm(need)} is thinking…`:'',
       seat:p=>({sub:S.out[p]?'Out':S.folded[p]?'Folded':`${S.chips[p]} chips`,x:(S.dealer===p?'<span class="dl">D</span>':'')+(S.folded[p]||p===me?'':S.hole[p].map(c=>card(c,{cls:'sm',back:!S.show})).join(''))+(S.bet[p]?`<span class="chip">${S.bet[p]}</span>`:''),on:need===p,out:S.out[p]||S.folded[p]}),
@@ -536,10 +554,15 @@ const cLegal=S=>cGen(S).filter(m=>{const n=cMk(S,m);return !cAtt(n.b,n.b.indexOf
 const VAL={p:100,n:320,b:330,r:500,q:900,k:0};
 function cEval(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(p==='.')continue;const w=p<'a',t=p.toLowerCase(),r=i>>3,f=i&7,c=(3.5-Math.abs(f-3.5))+(3.5-Math.abs(r-3.5));let v=VAL[t];
   if(t==='n'||t==='b')v+=c*6;else if(t==='p')v+=(w?6-r:r-1)*7+(f===3||f===4?8:0);else if(t==='q')v+=c*2;else if(t==='k')v+=(w?r===7:r===0)?12:-12;s+=w?v:-v}return s}
+const cOrd=b=>(x,y)=>(b[y.t]==='.'?0:VAL[b[y.t].toLowerCase()]*10-VAL[b[y.f].toLowerCase()]/100)-(b[x.t]==='.'?0:VAL[b[x.t].toLowerCase()]*10-VAL[b[x.f].toLowerCase()]/100);// most valuable victim, cheapest attacker
+// at the end of the search keep playing out captures, so the bot never stops counting in the middle of an exchange
+function cQ(S,al,be,d){const sp=(S.w?1:-1)*cEval(S.b);if(sp>=be||!d)return sp;if(sp>al)al=sp;
+  const C=cGen(S).filter(m=>S.b[m.t]!=='.'&&S.b[m.t].toLowerCase()!=='k').filter(m=>{const n=cMk(S,m);return !cAtt(n.b,n.b.indexOf(S.w?'K':'k'),!S.w)}).sort(cOrd(S.b));
+  for(const m of C){const v=-cQ(cMk(S,m),-be,-al,d-1);if(v>=be)return v;if(v>al)al=v}return al}
 function cSearch(S,d,al,be){
-  if(!d)return(S.w?1:-1)*cEval(S.b);
+  if(!d)return cQ(S,al,be,6);
   const L=cLegal(S);if(!L.length)return cAtt(S.b,S.b.indexOf(S.w?'K':'k'),!S.w)?-99999-d:0;
-  L.sort((x,y)=>(S.b[y.t]==='.'?0:VAL[S.b[y.t].toLowerCase()])-(S.b[x.t]==='.'?0:VAL[S.b[x.t].toLowerCase()]));
+  L.sort(cOrd(S.b));
   let best=-1e9;for(const m of L){const v=-cSearch(cMk(S,m),d-1,-be,-al);if(v>best)best=v;if(v>al)al=v;if(al>=be)break}return best}
 function cEnd(S){const L=cLegal(S),chk=cAtt(S.b,S.b.indexOf(S.w?'K':'k'),!S.w);S.check=chk;
   if(!L.length)S.over={w:chk?(S.w?1:0):-1,why:chk?'checkmate':'stalemate'};
@@ -612,7 +635,10 @@ const Ludo={title:'Ludo',seats:[4,4],delay:700,
     return false},
   step(S){S.wait=0;if(S.pass){S.pass=0;lNext(S)}},
   bot(S,p){if(S.phase==='roll')return{t:'roll'};
-    const score=i=>{const g0=S.tok[p][i],g=g0<0?0:g0+S.die;return lHits(S,p,g).length*100+(g===56?80:0)+(g0<0?60:0)+(g>50&&g0<=50?40:0)+(LSAFE.includes(lAbs(p,g))&&g<=50?20:0)+g/10+Math.random()};
+    // rivals 1-6 squares behind a square can land on it next turn (not on star/start squares or in the home lane)
+    const danger=g=>{if(g<0||g>50||LSAFE.includes(lAbs(p,g)))return 0;const a=lAbs(p,g);let n=0;
+      S.tok.forEach((ts,q)=>{if(q!==p)ts.forEach(t=>{if(t<0||t>50)return;const d=(a-lAbs(q,t)+52)%52;if(d>=1&&d<=6&&t+d<=50)n++})});return n};
+    const score=i=>{const g0=S.tok[p][i],g=g0<0?0:g0+S.die;return danger(g0)*30-danger(g)*35+lHits(S,p,g).length*100+(g===56?80:0)+(g0<0?60:0)+(g>50&&g0<=50?40:0)+(LSAFE.includes(lAbs(p,g))&&g<=50?20:0)+g/10+Math.random()};
     const L=lLegal(S,p);return{t:'tok',i:L.reduce((b,i)=>score(i)>score(b)?i:b,L[0])}},
   view(S,me){
     const need=Ludo.need(S),mine=need===me&&me>=0,L=mine&&S.phase==='move'?lLegal(S,me):[],n=S.tok.length;
@@ -646,6 +672,7 @@ function crack(){if(!AC)return;try{const n=AC.sampleRate*.6|0,buf=AC.createBuffe
 
 /* ================= framework ================= */
 const GAMES={gadha:Gadha,rummy:Rummy,poker:Poker,raja:Raja,chess:Chess,ludo:Ludo};
+window.__sim={GAMES,ev:s=>eval(s),skip:ms=>{clockShift+=ms},table:n=>{T={g:"sim",names:Array.from({length:n},(_,i)=>"P"+i),me:-1,peers:[],ui:{}}}}; // test hook for test/bots.sim.js
 const BOTN=['You','Meera','Kabir','Zoya','Arjun','Tara'];
 let T=null,room=null,lobbyTables=[],sheetG=null;
 const nm=p=>p===T?.me?'You':esc(T?.names?.[p]||'Player');

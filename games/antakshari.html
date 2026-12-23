@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antakshari car game</title>
+<meta name="claude:search" content="Antakshari, the song chain game, for car trips: each team sings a Tamil film song that starts with the letter the last song ended on, against a countdown. Teams, scores, optional twist cards like an Ilaiyaraaja song or a duet, English or Tamil letters. A glowing vinyl record on a night plum background. Play on one phone, or open an online room where everyone joins a team on their own phone. Also called Paattuku Paattu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#22092b;--bg2:#3a0f45;--ink:#fff4fa;--mute:#e3c3dc;--pink:#ff4f8b;--teal:#2fd6c3;--sun:#ffb627;--line:#ffffff26}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 70% at 50% 0,var(--bg2),var(--bg) 70%) fixed var(--bg);color:var(--ink);font:17px/1.45 "Baloo Thambi 2",system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+h1{font-weight:800;font-size:clamp(40px,11vw,56px);line-height:1;margin:0;color:var(--sun);text-shadow:0 3px 0 #0006}
+h2{font-weight:800;font-size:24px;line-height:1.1;margin:0}
+p{margin:0}
+.sub{color:var(--mute)}
+.top{display:flex;align-items:center;gap:10px}
+.top .sp{flex:1}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:#ffffff10;font-weight:800;font-size:18px}
+.btn.p{background:var(--sun);color:#2b0a00;border-color:var(--sun);box-shadow:0 6px 0 #b9760a}
+.btn.p:active{transform:translateY(4px);box-shadow:0 2px 0 #b9760a}
+.btn.big{width:100%;min-height:68px;font-size:23px}
+.btn.ok{background:var(--teal);border-color:var(--teal);color:#032621;box-shadow:0 6px 0 #11897c}
+.btn.ok:active{transform:translateY(4px);box-shadow:0 2px 0 #11897c}
+.btn.sm{min-height:44px;padding:0 16px;font-size:16px}
+.btn.ic{width:44px;padding:0;font-size:22px}
+.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card{background:#ffffff0d;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}
+.lab{font-weight:700;color:var(--mute);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700;font-size:16px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.team{display:flex;align-items:center;gap:10px}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #0004}
+input[type=text]{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#0004;padding:0 14px;font:inherit;font-size:17px;flex:1;width:100%}
+details{color:var(--mute)}summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+ol{margin:6px 0 0;padding-left:22px}li{margin:3px 0}
+/* record */
+.rec{position:relative;width:min(78vw,340px,44vh);aspect-ratio:1;margin:0 auto}
+.rec.s{width:min(46vw,210px)}.rec.s+.letter{font-size:clamp(44px,13vw,64px)}
+.rec svg{width:100%;height:100%;display:block}
+.disc{transform-origin:50% 50%}
+.spin .disc{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.letter{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:clamp(64px,22vw,118px);line-height:1;color:#fff;text-shadow:0 4px 0 #0005;pointer-events:none}
+.secs{text-align:center;font-weight:800;font-size:30px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.secs.low{color:var(--pink)}
+.board{display:flex;gap:8px;flex-wrap:wrap}
+.board div{flex:1 1 0;min-width:110px;border-radius:16px;padding:8px 12px;background:#ffffff0d;border:2px solid transparent;display:flex;align-items:center;gap:8px}
+.board div.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent)}
+.board b{margin-left:auto;font-size:24px;font-variant-numeric:tabular-nums}
+.board span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.turn{text-align:center;font-weight:800;font-size:clamp(26px,7vw,36px);line-height:1.1;color:var(--c)}
+.twist{text-align:center;border-radius:16px;padding:10px 14px;background:var(--pink);color:#fff;font-weight:800;font-size:19px;box-shadow:0 5px 0 #a81f52}
+.twist small{display:block;font-weight:600;font-size:14px;opacity:.9}
+.acts{margin-bottom:6px;display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.grid button{min-height:58px;border-radius:14px;border:2px solid var(--line);background:#ffffff12;font-weight:800;font-size:26px}
+.grid button:hover{border-color:var(--sun)}
+.win{text-align:center;display:grid;gap:14px;flex:1;align-content:center}
+.win h1{font-size:clamp(40px,12vw,64px)}
+.bars{display:grid;gap:8px;text-align:left}
+.bars div{display:grid;grid-template-columns:7em 1fr 2.5em;gap:8px;align-items:center}
+.bars i{display:block;height:20px;border-radius:999px;background:var(--c);min-width:6px}
+.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line)}
+.tabs button{min-height:48px;border-radius:999px;border:0;background:none;font-weight:800;font-size:17px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--sun);color:#2b0a00}
+.code{font-weight:800;color:var(--sun);letter-spacing:.08em}
+.tcol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.tcol>div{border-radius:16px;padding:10px 12px;border:2px solid var(--c);display:grid;gap:6px;align-content:start}
+.tcol h3{margin:0;color:var(--c);font-size:19px}
+.pp{display:flex;flex-wrap:wrap;gap:6px}.pp span{padding:2px 10px;border-radius:999px;background:#ffffff14;font-weight:700}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--bg);border:2px solid var(--sun);border-radius:999px;padding:10px 18px;font-weight:700;z-index:9;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Antakshari</h1><p class="sub">Loading…</p></main>
+<script>
+{
+const COLORS=['#ff4f8b','#2fd6c3','#ffb627','#a78bfa'];
+const EN='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),EN_START='ABCDEGHIKLMNOPRSTUVY'.split('');
+const TA='அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ க ச ஞ ட த ந ப ம ய ர ல வ ழ ள ற ன'.split(' '),TA_START='அ ஆ இ உ எ ஏ ஒ க ச த ந ப ம வ'.split(' ');
+const TWISTS=[['A song from a Rajinikanth film',''],['A song from a Kamal Haasan film',''],['A song from a Vijay film',''],['A song from an Ajith film',''],
+ ['An A. R. Rahman song',''],['An Ilaiyaraaja song',''],['A Yuvan Shankar Raja song',''],['A Harris Jayaraj song',''],['An Anirudh song',''],['An M. S. Viswanathan song','The golden oldies'],
+ ['A duet','Two singers, sing both parts'],['A sad song','Make the car cry'],['A kuthu song','Dance in your seat'],['A love song',''],['A song from before 2000',''],['A song from after 2015',''],
+ ['A song about rain',''],['A song about amma',''],['Hum it, no words','The others guess the song'],['Sing it slowly','Half speed, full feeling']];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cfg=ld('ak-cfg',{teams:['Front seat','Back seat'],script:'en',secs:20,goal:10,twists:true}),G=ld('ak-game',null),tick=null,lock=null,ac=null;
+const letters=()=>cfg.script==='ta'?TA:EN,starts=()=>cfg.script==='ta'?TA_START:EN_START,rnd=a=>a[Math.random()*a.length|0];
+const save=()=>{if(O&&!O.host)return;sv('ak-cfg',cfg);sv('ak-game',O?null:G)};// guests show the host's game and never store it
+
+// sound + haptics: tiny WebAudio beeps, no files
+function tone(f,d,type='sine',v=.15){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
+const chime=()=>{tone(660,.15);setTimeout(()=>tone(880,.25),120)};
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&G&&G.phase!=='win'){lock=null;wake(true)}});
+
+function newTurn(letter){G.letter=letter;G.left=cfg.secs*1000;G.run=true;G.ends=Date.now()+G.left;G.phase='turn';G.twist=cfg.twists&&Math.random()<.35?rnd(TWISTS):null}
+function start(){G={turn:0,scores:cfg.teams.map(()=>0),songs:0,hist:[]};newTurn(rnd(starts()));wake(true)}
+const commit=()=>{if(O&&O.host)sync();else{save();render()}};
+const snap=()=>{const {hist,...s}=G;G.hist=[...hist.slice(-20),JSON.stringify(s)]};
+const left=()=>G.run?Math.max(0,G.ends-Date.now()):G.left;
+
+const RING=2*Math.PI*47;
+const record=(c,frac,sm)=>`<div class="rec${sm?' s':''}${G&&G.run&&G.phase==='turn'?' spin':''}"><svg viewBox="0 0 100 100" aria-hidden="true">
+  <circle cx="50" cy="50" r="47" fill="none" stroke="#ffffff1a" stroke-width="4"/>
+  <circle id="ring" cx="50" cy="50" r="47" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="${RING}" stroke-dashoffset="${RING*(1-frac)}"/>
+  <g class="disc"><circle cx="50" cy="50" r="42" fill="#111"/><circle cx="50" cy="50" r="42" fill="none" stroke="#ffffff10" stroke-width="10" stroke-dasharray="1 2.2"/>
+  ${[38,34,30,26].map(r=>`<circle cx="50" cy="50" r="${r}" fill="none" stroke="#ffffff14" stroke-width=".5"/>`).join('')}
+  <path d="M22 30a34 34 0 0 1 20-14" stroke="#ffffff40" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="21" fill="${c}"/><circle cx="50" cy="50" r="21" fill="url(#sh)"/><circle cx="50" cy="50" r="1.6" fill="#111"/></g>
+  <defs><radialGradient id="sh" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs></svg>`;
+const board=()=>`<div class="board">${cfg.teams.map((t,i)=>`<div class="${i===G.turn&&G.phase!=='win'?'on':''}" style="--c:${COLORS[i]}"><i class="dot" style="background:${COLORS[i]}"></i><span>${esc(t)}</span><b>${G.scores[i]}</b></div>`).join('')}</div>`;
+const topbar=()=>`<div class="top">${O?`<button class="btn sm" data-o="leave">Leave</button><span class="note">Room <span class="code">${O.code}</span></span>`:''}${!O||O.host?`<button class="btn sm" data-a="menu">${O?'Lobby':'Menu'}</button>`:''}<span class="sp"></span><span class="note">First to ${cfg.goal}</span><button class="btn sm" data-a="undo" ${G.hist.length?'':'disabled'} aria-label="Undo last move" ${O&&!O.host?'hidden':''}>Undo</button></div>`;
+
+function render(){
+  clearInterval(tick);
+  if(!G)return setup();
+  const c=COLORS[G.turn],name=esc(cfg.teams[G.turn]),ok=mine(),dis=ok?'':'disabled',wait=ok?'':`<p class="note" style="text-align:center">${O&&myTeam()>=0?`You're on ${esc(cfg.teams[myTeam()])}. `:''}${name} taps when they've sung.</p>`;
+  if(G.phase==='turn'){
+    const l=left(),out=!l;
+    app.innerHTML=topbar()+board()+`<section class="stage" style="--c:${c}">
+      <p class="turn">${name}, sing!</p>
+      ${G.twist?`<div class="twist">${esc(G.twist[0])}${G.twist[1]?`<small>${esc(G.twist[1])}</small>`:''}</div>`:''}
+      <div style="position:relative">${record(c,l/(cfg.secs*1000))}<div class="letter" aria-label="Letter ${G.letter}">${G.letter}</div></div>
+      <p class="secs${l<=5000?' low':''}" id="secs" role="timer">${out?"Time's up!":Math.ceil(l/1000)+'s'}</p>
+      ${wait}<div class="acts"><button class="btn ok big" data-a="sang" ${dis}>We sang it!</button><button class="btn big" data-a="miss" ${dis}>${out?'Next team':'Pass'}</button></div>
+      <div class="top" style="justify-content:center">${out?'':`<button class="btn sm" data-a="pause" ${dis}>${G.run?'Pause':'Resume'}</button>`}${!O||O.host?'<button class="btn sm" data-a="skip">New letter</button>':''}</div></section>`;
+    if(G.run){let lastS=Math.ceil(l/1000);tick=setInterval(()=>{const l=left(),s=Math.ceil(l/1000),r=$('#ring'),e=$('#secs');
+      if(r)r.setAttribute('stroke-dashoffset',RING*(1-l/(cfg.secs*1000)));
+      if(s!==lastS){lastS=s;if(s<=5&&s>0)tone(520,.08,'square',.08)}
+      if(e){e.textContent=s+'s';e.classList.toggle('low',l<=5000)}
+      if(!l){G.run=false;G.left=0;tone(180,.6,'sawtooth',.18);buzz([300,100,300]);commit()}},100)}
+  }else if(G.phase==='pick'){
+    app.innerHTML=topbar()+board()+`<section class="stage" style="--c:${c}"><p class="turn">+1 for ${name}!</p>
+      <h2 style="text-align:center">What sound did the song end on?</h2><p class="note" style="text-align:center">Tap the letter of the last word's last sound. The next team sings from it.</p>
+      ${wait}<div class="grid">${letters().map(x=>`<button data-a="pick" data-v="${x}" ${dis}>${x}</button>`).join('')}</div>
+      <button class="btn sm" data-a="unsang" ${dis}>Oops, go back</button></section>`;
+  }else{
+    const mx=Math.max(...G.scores),w=G.scores.indexOf(mx);
+    app.innerHTML=`<section class="win" style="--c:${COLORS[w]}"><div style="position:relative">${record(COLORS[w],1)}<div class="letter" style="font-size:clamp(48px,16vw,90px)">★</div></div>
+      <h1 style="color:var(--c)">${esc(cfg.teams[w])} win!</h1><p class="sub">${G.songs} songs sung on this trip.</p>
+      <div class="card bars">${cfg.teams.map((t,i)=>`<div style="--c:${COLORS[i]}"><span>${esc(t)}</span><i style="width:${G.scores[i]/Math.max(1,mx)*100}%"></i><b>${G.scores[i]}</b></div>`).join('')}</div>
+      ${!O||O.host?`<button class="btn p big" data-a="again">Play again</button><button class="btn" data-a="menu">${O?'Back to lobby':'Change teams'}</button>`:'<p class="note">Waiting for the host to start again.</p><button class="btn" data-o="leave">Leave room</button>'}</section>`;
+  }
+}
+function setup(){
+  if(O)return lobby();
+  const on=cfg.mode==='online';
+  app.innerHTML=`<header class="top" style="align-items:flex-end"><div><h1>Antakshari</h1><p class="sub">Paattuku paattu for the road. Sing a song that starts where the last one ended.</p></div></header>
+  <div style="position:relative">${record('#ff4f8b',1,1)}<div class="letter">${cfg.script==='ta'?'ம':'M'}</div></div>
+  <div class="tabs" role="tablist"><button role="tab" data-a="mode" data-v="one" aria-selected="${!on}">One phone</button><button role="tab" data-a="mode" data-v="online" aria-selected="${on}">Everyone's phone</button></div>
+  ${on?onlineCard():teamsCard()+settingsCard()+'<button class="btn p big" data-a="start">Start the music</button>'}
+  ${HOW}`;
+}
+const teamsCard=()=>{const n=cfg.teams.length;return `<section class="card"><div class="top"><h2>Teams</h2><span class="sp"></span>
+    <button class="btn ic" data-a="n" data-v="-1" aria-label="Fewer teams" ${n<=2?'disabled':''}>−</button><b style="font-size:22px">${n}</b><button class="btn ic" data-a="n" data-v="1" aria-label="More teams" ${n>=4?'disabled':''}>+</button></div>
+    ${cfg.teams.map((t,i)=>`<div class="team"><i class="dot" style="background:${COLORS[i]}"></i><input type="text" id="tm${i}" data-i="${i}" value="${esc(t)}" maxlength="16" aria-label="Team ${i+1} name"></div>`).join('')}</section>`};
+const settingsCard=()=>`<section class="card">
+    <span class="lab">Letters</span><div class="seg">${[['en','English A to Z'],['ta','தமிழ் எழுத்து']].map(([k,l])=>`<button class="chip" data-a="script" data-v="${k}" aria-pressed="${cfg.script===k}">${l}</button>`).join('')}</div>
+    <span class="lab">Time to start singing</span><div class="seg">${[10,20,30,45].map(s=>`<button class="chip" data-a="secs" data-v="${s}" aria-pressed="${cfg.secs===s}">${s} sec</button>`).join('')}</div>
+    <span class="lab">Play to</span><div class="seg">${[5,10,15,25].map(s=>`<button class="chip" data-a="goal" data-v="${s}" aria-pressed="${cfg.goal===s}">${s} points</button>`).join('')}</div>
+    <div class="seg"><button class="chip" data-a="twists" aria-pressed="${cfg.twists}">Twist cards: Ilaiyaraaja only, duets, kuthu…</button></div></section>`;
+const HOW=`<details class="card"><summary>How to play</summary><ol>
+    <li>The record shows a letter. The team whose turn it is must start singing a Tamil film song beginning with that sound before the timer runs out.</li>
+    <li>Sing at least one full line, then tap <b>We sang it!</b> and pick the sound the song ended on. That team scores a point.</li>
+    <li>The next team must sing a song starting with that sound. No repeating songs in the same game.</li>
+    <li>Stuck? Tap <b>Pass</b> and the next team gets the same letter. A twist card, when one shows, must be followed too.</li>
+    <li>First team to the target wins. Undo fixes any wrong tap.</li>
+    <li>Online: everyone opens this page, one person creates a room and the rest join with its code, then pick a team. Sing over a call or in the same room.</li></ol></details>`;
+app.addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){cfg.teams[+i]=e.target.value.slice(0,16)||`Team ${+i+1}`;save()}});
+app.addEventListener('change',e=>{if(e.target.dataset.i!=null&&O&&O.host)sync()});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+  if(ac?.state==='suspended')ac.resume();
+  if(O&&!O.host){if(GUEST.includes(a))send(a,v);return}
+  if(a==='n'){const n=cfg.teams.length+ +v;if(n<2||n>4)return;if(+v>0)cfg.teams.push(['Front seat','Back seat','Third row','Driver'][n-1]||`Team ${n}`);else cfg.teams.pop()}
+  else if(a==='script')cfg.script=v;else if(a==='secs')cfg.secs=+v;else if(a==='goal')cfg.goal=+v;else if(a==='twists')cfg.twists=!cfg.twists;
+  else if(a==='mode')cfg.mode=v;
+  else act(a,v);
+  commit();
+});
+const GUEST=['sang','unsang','pick','miss','pause'];
+function act(a,v){
+  if(a==='start'||a==='again')start();
+  else if(a==='menu'){G=null;wake(false)}
+  else if(a==='undo'){const s=G.hist.pop();if(s)G={...JSON.parse(s),hist:G.hist};if(G.phase==='turn'){G.run=false;G.left=G.left||cfg.secs*1000}}
+  else if(a==='pause'){if(G.run){G.left=left();G.run=false}else{G.run=true;G.ends=Date.now()+G.left}}
+  else if(a==='sang'){snap();G.left=left();G.run=false;G.phase='pick';chime();buzz(60)}
+  else if(a==='unsang'){const s=G.hist.pop();if(s)G={...JSON.parse(s),hist:G.hist};G.run=false}
+  else if(a==='pick'){G.scores[G.turn]++;G.songs++;if(G.scores[G.turn]>=cfg.goal){G.phase='win';wake(false);tone(523,.2);setTimeout(()=>tone(659,.2),150);setTimeout(()=>tone(784,.4),300)}else{G.turn=(G.turn+1)%cfg.teams.length;newTurn(v)}}
+  else if(a==='miss'){snap();G.turn=(G.turn+1)%cfg.teams.length;newTurn(G.letter);buzz(30)}
+  else if(a==='skip'){snap();newTurn(rnd(starts()))}
+}
+// ---- Online rooms: host's presence holds cfg + game; guests' presence holds {nick, join, team, act}
+let room,O=null,rooms=[],home=null,nick=ld('ak-nick','');
+const clean=s=>String(s||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,16)||'Player';
+const okCode=c=>/^[a-z0-9]{3,10}$/.test(String(c));
+const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<hi;
+function flash(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>t.hidden=true,2800)}
+const roomsHtml=()=>rooms.length?`<span class="lab">Open rooms</span><div class="seg">${rooms.map(t=>`<button class="btn sm" data-o="join" data-v="${t.code}">${esc(t.nick)}'s room · ${t.n}</button>`).join('')}</div>`:'';
+function onlineCard(){
+  if(room===undefined)return `<section class="card"><h2>Play online</h2><p class="note">Connecting…</p></section>`;
+  if(!room)return `<section class="card"><h2>Play online</h2><p class="note">Cannot reach the Semma game server. Check your internet connection and try again.</p></section>`;
+  return `<section class="card"><h2>Play online</h2><p class="note">Everyone sees the record and timer on their own phone. Sing over a call, or in the same car.</p>
+    <label class="lab" for="nick">Your name</label><input type="text" id="nick" maxlength="16" value="${esc(nick)}" autocomplete="nickname">
+    <button class="btn p" data-o="create">Create a room</button>
+    <div class="top"><input type="text" id="code" placeholder="Room code" maxlength="10" autocapitalize="off" autocomplete="off" aria-label="Room code"><button class="btn" data-o="join">Join</button></div>
+    <div id="rooms" data-k="${esc(roomsHtml())}">${roomsHtml()}</div></section>`;
+}
+const takeNick=()=>{nick=clean($('#nick')?.value||nick);sv('ak-nick',nick)};
+const lobbyPres=()=>room?.presence({nick,tbl:O&&O.host?{g:'ak',code:O.code,nick,n:O.pl.length,on:1}:null}).catch(()=>{});
+const myTeam=()=>{if(!O)return -1;const me=O.pl.find(p=>p[0]===O.me);return me?me[2]:-1};
+const mine=()=>!O||O.host||myTeam()===G.turn;
+
+async function create(){
+  takeNick();const code=Math.random().toString(36).slice(2,7);
+  const r=await room.join('ak-'+code).catch(()=>null);if(!r)return flash('Could not open a room');
+  G=null;O={r,host:true,code,me:null,pl:[],seen:{},k:'',myT:0};
+  O.un=r.onPeers(ch=>{if(O&&O.r===r)hostPeers(ch.peers)},()=>{});render();
+}
+function hostPeers(ps){
+  const me=ps.find(p=>p.sameTab);if(me)O.me=me.peer;
+  const n=cfg.teams.length,g=ps.filter(p=>!p.sameTab&&p.presence?.join===O.code).slice(0,15);
+  O.pl=[[O.me,nick,O.myT%n],...g.map((p,i)=>[p.peer,clean(p.presence.nick),int(p.presence.team,0,n)?p.presence.team:(i+1)%n])].filter(x=>x[0]);
+  let moved=false;
+  for(const p of g){const a=p.presence.act,t=O.pl.find(x=>x[0]===p.peer)[2];
+    if(!a||!(+a.n>(O.seen[p.peer]||0)))continue;O.seen[p.peer]=+a.n;
+    if(!G||!GUEST.includes(a.a)||t!==G.turn)continue;
+    if(a.a==='pick'?G.phase==='pick'&&letters().includes(a.v):a.a==='unsang'?G.phase==='pick':G.phase==='turn'){act(a.a,a.v);moved=true}}
+  if(moved||JSON.stringify(O.pl)!==O.k)sync();
+}
+function sync(){O.pl.forEach(p=>p[2]%=cfg.teams.length);O.k=JSON.stringify(O.pl);save();
+  const {hist,...g}=G||{};
+  O.r.presence({h:1,code:O.code,now:Date.now(),pl:O.pl,cfg:{teams:cfg.teams,script:cfg.script,secs:cfg.secs,goal:cfg.goal},G:G?g:null}).catch(()=>flash('Room update failed'));
+  lobbyPres();render();
+}
+function send(a,v){O.n=(O.n||0)+1;O.r.presence({act:{n:O.n,a,v}}).catch(()=>flash('Not sent, try again'))}
+
+function fixCfg(c){c=c&&typeof c==='object'?c:{};const t=(Array.isArray(c.teams)?c.teams:[]).slice(0,4).map(clean);while(t.length<2)t.push('Team '+(t.length+1));
+  return{teams:t,script:c.script==='ta'?'ta':'en',secs:[10,20,30,45].includes(c.secs)?c.secs:20,goal:int(c.goal,1,100)?c.goal:10,twists:false,mode:'online'}}
+function fixG(g,now){// untrusted: keep only the expected shape, move the timer onto this phone's clock
+  if(!g||typeof g!=='object')return null;const n=cfg.teams.length;
+  return{turn:int(g.turn,0,n)?g.turn:0,scores:cfg.teams.map((_,i)=>Math.max(0,+g.scores?.[i]|0)),songs:Math.max(0,+g.songs|0),letter:[...EN,...TA].includes(g.letter)?g.letter:'?',
+    phase:['turn','pick','win'].includes(g.phase)?g.phase:'turn',twist:Array.isArray(g.twist)?[String(g.twist[0]||''),String(g.twist[1]||'')]:null,
+    run:!!g.run,ends:Date.now()+Math.max(0,(+g.ends||0)-(+now||0)),left:Math.max(0,+g.left||0),hist:[]};
+}
+async function join(code){
+  code=String(code||'').trim().toLowerCase();if(!okCode(code))return flash('Type the room code first');
+  takeNick();const r=await room.join('ak-'+code).catch(()=>null);if(!r)return flash('Could not join');
+  home={cfg,G};G=null;O={r,host:false,code,me:null,pl:[],k:'',had:false,n:0};
+  r.presence({nick,join:code}).catch(()=>{});
+  O.un=r.onPeers(ch=>{if(!O||O.r!==r)return;const me=ch.peers.find(p=>p.sameTab);if(me)O.me=me.peer;
+    const h=ch.peers.find(p=>!p.sameTab&&p.presence?.h===1&&p.presence.code===code);
+    if(!h){if(O.had){leave();flash('The host closed the room')}return}
+    const P=h.presence,k=JSON.stringify(P);if(k===O.k)return;O.k=k;O.had=true;
+    const was=G&&G.phase;cfg=fixCfg(P.cfg);const n=cfg.teams.length;
+    O.pl=(Array.isArray(P.pl)?P.pl:[]).slice(0,16).map(x=>[String(x?.[0]),clean(x?.[1]),int(x?.[2],0,n)?x[2]:0]);
+    G=fixG(P.G,P.now);
+    if(G&&G.phase!==was){if(G.phase==='pick')chime();if(G.phase==='win')tone(784,.4)}
+    wake(!!G&&G.phase!=='win');render()},()=>{});
+  setTimeout(()=>{if(O&&O.r===r&&!O.had){leave();flash('No room with that code')}},9000);render();
+}
+function leave(){if(!O)return;const r=O.r,host=O.host;try{O.un?.();r.leave()?.catch?.(()=>{})}catch(e){}O=null;
+  if(!host&&home){cfg=home.cfg;G=null}else G=null;home=null;wake(false);lobbyPres();render()}
+
+function lobby(){
+  const top=`<div class="top"><button class="btn sm" data-o="leave">Leave</button><span class="sp"></span><span class="note">Room code</span><span class="code" style="font-size:24px">${O.code}</span></div>`;
+  if(!O.host&&!O.had){app.innerHTML=top+`<section class="stage"><div style="position:relative">${record('#ff4f8b',1,1)}<div class="letter">…</div></div><p class="sub" style="text-align:center">Looking for room ${O.code}…</p></section>`;return}
+  const mt=myTeam();
+  app.innerHTML=top+`<section class="card"><h2>Pick your team</h2>
+    <div class="tcol">${cfg.teams.map((t,i)=>`<div style="--c:${COLORS[i]}"><h3>${esc(t)}</h3><div class="pp">${O.pl.filter(p=>p[2]===i).map(p=>`<span>${esc(p[1])}${p[0]===O.me?' (you)':''}</span>`).join('')||'<span class="note">Nobody yet</span>'}</div>
+      ${mt===i?'<span class="note">You are here</span>':`<button class="btn sm" data-o="team" data-v="${i}">Join ${esc(t)}</button>`}</div>`).join('')}</div>
+    <p class="note">${O.host?`Friends open this page, tap Everyone's phone, and join code <b class="code">${O.code}</b>.`:'Waiting for the host to start the music.'}</p></section>
+    ${O.host?teamsCard()+settingsCard()+'<button class="btn p big" data-a="start">Start the music</button>':''}`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const a=b.dataset.o,v=b.dataset.v;
+  if(a==='create')return room&&create();
+  if(a==='join')return room&&join(v||$('#code')?.value);
+  if(!O)return;
+  if(a==='leave')leave();
+  else if(a==='team'){const t=+v;if(O.host){O.myT=t;const me=O.pl.find(p=>p[0]===O.me);if(me)me[2]=t;sync()}else O.r.presence({team:t}).catch(()=>{})}
+});
+window.claude?.hot?.snapshot?.(()=>({G:O?null:G}));
+const boot=d=>{if(d&&d.G)G=d.G;if(G&&G.phase==='turn'&&G.run){G.left=left();G.run=false}if(G&&G.scores?.length!==cfg.teams.length)G=null;if(G&&G.phase!=='win')wake(true);render();
+  Promise.resolve((window.claude||(()=>{try{return parent!==window?parent.claude:null}catch(e){return null}})())?.use?.('room')).catch(()=>null).then(r=>{room=r||null;
+    if(room){room.presence({nick}).catch(()=>{});room.onPeers(ch=>{rooms=ch.peers.filter(p=>!p.sameTab&&p.presence?.tbl?.on&&p.presence.tbl.g==='ak'&&okCode(p.presence.tbl.code)).map(p=>({code:p.presence.tbl.code,nick:clean(p.presence.tbl.nick),n:+p.presence.tbl.n||0}));
+      const el=$('#rooms'),h=roomsHtml();if(el&&el.dataset.k!==h){el.dataset.k=h;el.innerHTML=h}},()=>{})}
+    if(!O&&!G)render()})};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__a={get G(){return G},get O(){return O},get cfg(){return cfg}};
+}
+</script>
+</body>
+</html>

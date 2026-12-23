@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Housie tambola night</title>
+<meta name="claude:search" content="Housie, also called Tambola or Bingo: the caller draws numbers 1 to 90 and players dab them on their tickets, claiming Early Five, Top, Middle and Bottom line, Four Corners and Full House. Use one phone as the caller for paper tickets, or open an online room where every phone gets its own ticket and claims are checked. Glossy number balls on a raspberry background with a white printed ticket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#c81d4e;--deep:#7a0c2e;--ink:#fff;--mute:#ffd6e2;--sun:#ffd23f;--teal:#19c3b4;--paper:#fff;--pink:#ff7aa8;--line:#ffffff40}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(90% 60% at 50% 0,#e8336a,var(--bg) 55%,var(--deep)) fixed var(--bg);color:var(--ink);font:17px/1.45 Fredoka,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:680px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+h1{font-weight:700;font-size:clamp(44px,12vw,60px);line-height:1;margin:0;color:var(--sun);text-shadow:0 4px 0 var(--deep)}
+h2{font-weight:700;font-size:24px;line-height:1.1;margin:0}
+p{margin:0}.sub{color:var(--mute)}.note{font-size:14px;color:var(--mute)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sp{flex:1}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:52px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:#ffffff18;font-weight:700;font-size:18px}
+.btn.p{background:var(--sun);color:#3a1400;border-color:var(--sun);box-shadow:0 6px 0 #c49700}
+.btn.p:active{transform:translateY(4px);box-shadow:none}
+.btn.big{width:100%;min-height:68px;font-size:24px}
+.btn.sm{min-height:44px;padding:0 16px;font-size:16px}
+.btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card{background:#00000024;border:1px solid var(--line);border-radius:22px;padding:16px;display:grid;gap:12px}
+.lab{font-weight:600;color:var(--mute);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:600;font-size:16px}
+.chip[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:999px;background:#0003;border:1px solid var(--line)}
+.tabs button{min-height:48px;border-radius:999px;border:0;background:none;font-weight:700;font-size:17px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--sun);color:#3a1400}
+input[type=text]{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#0003;padding:0 14px;font:inherit;font-size:17px;flex:1;width:100%}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+ol{margin:6px 0 0;padding-left:22px;color:var(--mute)}li{margin:3px 0}
+/* balls */
+.balls{display:flex;justify-content:center;align-items:flex-end;gap:10px;max-width:100%;overflow:hidden;padding-bottom:8px}
+.ball{--s:40px;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:calc(var(--s)*.4);color:#2a0a14;
+  background:radial-gradient(circle at 50% 50%,#fff 0 50%,var(--c) 51%);box-shadow:inset -4px -6px 0 #0002,inset 3px 4px 0 #ffffff55,0 6px 0 #0003}
+.ball.big{--s:min(38vw,200px)}
+.ball.big span{display:block;line-height:1}
+.ball.in{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.3) rotate(-90deg)}}
+.call{text-align:center;font-weight:700;font-size:22px;min-height:1.4em}
+/* ticket */
+.ticket{background:var(--paper);color:#2a0a14;border-radius:16px;padding:10px;border:4px solid var(--sun);box-shadow:0 10px 0 #0003}
+.ticket header{display:flex;justify-content:space-between;font-weight:700;font-size:13px;color:#a3144a;padding:0 4px 6px}
+.tg{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.tg button,.tg i{aspect-ratio:1/1.1;border-radius:8px;border:0;display:grid;place-items:center;font-weight:700;font-size:clamp(15px,4.6vw,24px);padding:0}
+.tg i{background:repeating-linear-gradient(45deg,#ffe3ec 0 4px,#fff 4px 8px)}
+.tg button{background:#fff3f7;color:#2a0a14;border:2px solid #ffd0de}
+.tg button.c{border-color:var(--teal)}
+.tg button.m{background:radial-gradient(circle,var(--teal) 0 58%,#fff3f7 60%);color:#fff;border-color:var(--teal)}
+.prizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+.prizes button{min-height:56px;border-radius:16px;border:2px solid var(--sun);background:#0002;font-weight:700;font-size:16px;line-height:1.15;padding:6px 10px}
+.prizes button:disabled{border-color:#ffffff30;opacity:1;cursor:default}
+.prizes small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.board span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:clamp(12px,3.4vw,17px);background:#0002;color:#ffffff70}
+.board span.on{background:var(--sun);color:#3a1400}
+.board span.last{background:#fff;color:var(--deep);box-shadow:0 0 0 3px var(--sun)}
+.win{display:grid;gap:6px}.win div{display:flex;justify-content:space-between;padding:10px 14px;border-radius:14px;background:#0002}
+.code{font-weight:700;color:var(--sun);letter-spacing:.08em}
+.pp{display:flex;flex-wrap:wrap;gap:6px}.pp span{padding:2px 12px;border-radius:999px;background:#ffffff22;font-weight:600}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--deep);border:2px solid var(--sun);border-radius:999px;padding:10px 18px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Housie</h1><p class="sub">Loading…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const PRIZES=[['e5','Early five'],['top','Top line'],['mid','Middle line'],['bot','Bottom line'],['cor','Four corners'],['full','Full house']];
+const NICK={1:"Kelly's eye",3:'Cup of tea',4:'Knock at the door',7:'Lucky seven',9:"Doctor's orders",11:'Legs eleven',13:'Unlucky for some',16:'Sweet sixteen',21:'Key of the door',22:'Two little ducks',44:'All the fours',45:'Halfway there',50:'Half a century',55:'All the fives',66:'Clickety click',77:'All the sevens',88:'Two fat ladies',90:'Top of the house'};
+const colOf=n=>Math.min(8,Math.floor(n/10));
+const BALLC=['#ff7aa8','#ffd23f','#19c3b4','#8fb8ff','#ff9f43','#b38cff','#7be07b','#ff6b6b','#5fd3ff'];
+let cfg=ld('hs-cfg',{mode:'call',every:8,speak:true,auto:true}),G=ld('hs-game',null),ac=null,lock=null,said=G?.called?.at?.(-1)??null;
+const save=()=>{if(O&&!O.host)return;sv('hs-cfg',cfg);sv('hs-game',O?null:G)};
+
+// a valid tambola ticket: 3 rows x 9 columns, 5 numbers a row, each column used, columns sorted top to bottom
+function ticket(){for(;;){const rows=[0,1,2].map(()=>shuffle(range(0,8)).slice(0,5)),cnt=Array(9).fill(0);rows.forEach(r=>r.forEach(c=>cnt[c]++));if(cnt.some(x=>!x))continue;
+  const t=Array(27).fill(0);for(let c=0;c<9;c++){const nums=shuffle(range(c?c*10:1,c===8?90:c*10+9)).slice(0,cnt[c]).sort((a,b)=>a-b);let k=0;for(let r=0;r<3;r++)if(rows[r].includes(c))t[r*9+c]=nums[k++]}return t}}
+function okTicket(t){if(!Array.isArray(t)||t.length!==27||!t.every(x=>Number.isInteger(x)&&x>=0&&x<=90))return false;
+  for(let r=0;r<3;r++)if(t.slice(r*9,r*9+9).filter(Boolean).length!==5)return false;
+  return t.every((x,i)=>!x||colOf(x)===i%9)&&new Set(t.filter(Boolean)).size===15}
+const row=(t,r)=>t.slice(r*9,r*9+9).filter(Boolean);
+function wins(t,called,p){const s=new Set(called),all=x=>x.every(n=>s.has(n));
+  return p==='e5'?t.filter(x=>x&&s.has(x)).length>=5:p==='top'?all(row(t,0)):p==='mid'?all(row(t,1)):p==='bot'?all(row(t,2)):
+    p==='cor'?all([row(t,0)[0],row(t,0)[4],row(t,2)[0],row(t,2)[4]]):all(t.filter(Boolean))}
+// self-check: 200 tickets valid
+for(let i=0;i<200;i++)console.assert(okTicket(ticket()),'bad ticket');
+
+function tone(f,d,v=.12){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const callText=n=>n<10?`Single number ${n}. ${NICK[n]||''}`:`${String(n)[0]} and ${String(n)[1]}, ${n}. ${NICK[n]||''}`;
+function say(n){if(!cfg.speak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(callText(n));u.lang='en-IN';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+function flash(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>t.hidden=true,3500)}
+
+// caller (host or one phone)
+function newGame(){G={gid:Math.random().toString(36).slice(2,8),phase:'play',called:[],won:{},ev:{n:0,txt:''},nextAt:Date.now()+3000};wake(true)}
+function callNext(){if(!G||G.phase!=='play')return;const left=range(1,90).filter(n=>!G.called.includes(n));if(!left.length){G.phase='end';return}
+  G.called.push(left[Math.random()*left.length|0]);G.nextAt=Date.now()+cfg.every*1000}
+const commit=()=>{if(O&&O.host)sync();else{save();render()}};
+setInterval(()=>{if(G&&G.phase==='play'&&cfg.auto&&(!O||O.host)&&Date.now()>=G.nextAt){callNext();commit()}},250);
+
+const ballHtml=(n,cls='')=>`<div class="ball ${cls}" style="--c:${BALLC[colOf(n)]}"><span>${n}</span></div>`;
+const caller=()=>{const c=G.called,n=c.at(-1);return `<div class="balls">${c.slice(-5,-1).map(x=>ballHtml(x)).join('')}${n?ballHtml(n,'big'+(n!==said?' in':'')):`<div class="ball big" style="--c:#ffffff55"><span style="font-size:.5em">Ready</span></div>`}</div>
+  <p class="call">${n?esc(NICK[n]||(n<10?'Single number '+n:`${String(n)[0]} and ${String(n)[1]}, ${n}`)):'First number coming up…'}</p>`};
+const boardHtml=()=>`<div class="board" aria-label="Called numbers">${range(1,90).map(n=>`<span class="${G.called.includes(n)?(n===G.called.at(-1)?'last':'on'):''}">${n}</span>`).join('')}</div>`;
+const hostCtl=()=>`<div class="top" style="justify-content:center"><button class="btn p" data-a="next" ${G.phase==='play'?'':'disabled'}>Next number</button>
+  <button class="chip" data-a="auto" aria-pressed="${cfg.auto}">Auto every ${cfg.every}s</button><button class="chip" data-a="speak" aria-pressed="${cfg.speak}">Read aloud</button></div>`;
+
+function render(){
+  if(O)return oRender();
+  if(!G)return setup();
+  const n=G.called.at(-1);
+  app.innerHTML=`<div class="top"><button class="btn sm" data-a="menu">Menu</button><span class="sp"></span><span class="note">${G.called.length} of 90 called</span></div>
+    ${caller()}${hostCtl()}<section class="card">${boardHtml()}</section>
+    <div class="top" style="justify-content:center"><button class="btn sm" data-a="undo" ${G.called.length?'':'disabled'}>Undo last number</button><button class="btn sm" data-a="new">New game</button></div>`;
+  if(n&&n!==said){said=n;say(n)}
+}
+const setCard=()=>`<section class="card"><span class="lab">Auto call speed</span><div class="seg">${[5,8,12,20].map(s=>`<button class="chip" data-a="every" data-v="${s}" aria-pressed="${cfg.every===s}">Every ${s} sec</button>`).join('')}</div>
+  <div class="seg"><button class="chip" data-a="auto" aria-pressed="${cfg.auto}">Auto call</button><button class="chip" data-a="speak" aria-pressed="${cfg.speak}">Read numbers aloud</button></div></section>`;
+const HOW=`<details class="card"><summary>How to play</summary><ol><li>The caller draws numbers 1 to 90 one at a time. Everyone dabs the number if it's on their ticket.</li>
+  <li>Claim a prize as soon as you complete it: Early five (any 5 numbers), Top, Middle or Bottom line, Four corners (first and last of the top and bottom rows), or Full house.</li>
+  <li>Each prize goes to the first correct claim. A wrong claim is a "bogey", so check before you shout!</li>
+  <li>Caller only: use paper tickets and let this phone call the numbers. Online room: every phone gets its own ticket and the host's phone checks claims.</li></ol></details>`;
+const ART=`<div class="balls" aria-hidden="true">${[7,22,45,88,90].map((n,i)=>ballHtml(n,i===2?'big':'')).join('')}</div>`;
+function setup(){
+  const on=cfg.mode==='online';
+  app.innerHTML=`<header><h1>Housie</h1><p class="sub">Tambola night: tickets, a caller that reads out numbers, and prizes from Early five to Full house.</p></header>${ART}
+  <div class="tabs" role="tablist"><button role="tab" data-a="mode" data-v="call" aria-selected="${!on}">Caller only</button><button role="tab" data-a="mode" data-v="online" aria-selected="${on}">Online room</button></div>
+  ${on?onlineCard():setCard()+'<p class="note">Play with paper tickets. This phone calls the numbers and keeps the board.</p><button class="btn p big" data-a="new">Start calling</button>'}${HOW}`;
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+  if(ac?.state==='suspended')ac.resume();
+  if(a==='speak'){cfg.speak=!cfg.speak;try{speechSynthesis.cancel()}catch(e){}save();return render()}
+  if(a==='dab'){const k=mkKey();const m=new Set(ld(k,[]));m.has(+v)?m.delete(+v):m.add(+v);sv(k,[...m]);return render()}
+  if(a==='claim')return claimSend(v);
+  if(a==='autodab'){O.auto=!O.auto;sv('hs-autodab',O.auto);return render()}
+  if(O&&!O.host)return;
+  if(a==='mode')cfg.mode=v;else if(a==='every'){cfg.every=+v}else if(a==='auto'){cfg.auto=!cfg.auto;if(G)G.nextAt=Date.now()+cfg.every*1000}
+  else if(a==='new'){newGame();if(O)O.tk={}}
+  else if(a==='next')callNext();
+  else if(a==='undo'){G.called.pop();said=G.called.at(-1)??null}
+  else if(a==='menu'){G=null;wake(false)}
+  else if(a==='lobby'){G=null}
+  commit();
+});
+
+// ---- Online rooms: host's presence holds the calls and winners; guests' presence holds {nick, join, tk, claim}
+let room,O=null,rooms=[],nick=ld('hs-nick','');
+const clean=s=>String(s||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,16)||'Player';
+const okCode=c=>/^[a-z0-9]{3,10}$/.test(String(c));
+const roomsHtml=()=>rooms.length?`<span class="lab">Open rooms</span><div class="seg">${rooms.map(t=>`<button class="btn sm" data-o="join" data-v="${t.code}">${esc(t.nick)}'s room · ${t.n}</button>`).join('')}</div>`:'';
+function onlineCard(){
+  if(room===undefined)return `<section class="card"><h2>Online room</h2><p class="note">Connecting…</p></section>`;
+  if(!room)return `<section class="card"><h2>Online room</h2><p class="note">Cannot reach the Semma game server. Check your internet connection and try again.</p></section>`;
+  return `<section class="card"><h2>Online room</h2><p class="note">Every phone gets its own ticket. The host's phone calls the numbers and checks claims.</p>
+    <label class="lab" for="nick">Your name</label><input type="text" id="nick" maxlength="16" value="${esc(nick)}" autocomplete="nickname">
+    <button class="btn p" data-o="create">Create a room</button>
+    <div class="top"><input type="text" id="code" placeholder="Room code" maxlength="10" autocapitalize="off" autocomplete="off" aria-label="Room code" style="width:auto"><button class="btn" data-o="join">Join</button></div>
+    <div id="rooms" data-k="${esc(roomsHtml())}">${roomsHtml()}</div></section>`;
+}
+const takeNick=()=>{nick=clean($('#nick')?.value||nick);sv('hs-nick',nick)};
+const lobbyPres=()=>room?.presence({nick,tbl:O&&O.host?{g:'hs',code:O.code,nick,n:O.pl.length,on:1}:null}).catch(()=>{});
+const mkKey=()=>'hs-mk-'+(G?.gid||'');
+function myTicket(){if(!G)return null;let t=ld('hs-tk',null);if(!t||t.gid!==G.gid||!okTicket(t.t)){t={gid:G.gid,t:ticket()};sv('hs-tk',t)}return t}
+
+async function create(){
+  takeNick();const code=Math.random().toString(36).slice(2,7);
+  const r=await room.join('hs-'+code).catch(()=>null);if(!r)return flash('Could not open a room');
+  G=null;O={r,host:true,code,me:null,pl:[],seen:{},tk:{},k:'',auto:ld('hs-autodab',false)};
+  O.un=r.onPeers(ch=>{if(O&&O.r===r)hostPeers(ch.peers)},()=>{});render();
+}
+function judge(peer,name,p){// host checks a claim against the ticket it locked for that player
+  const t=O.tk[peer];if(!G||G.phase!=='play'||!PRIZES.some(x=>x[0]===p)||G.won[p]||!t)return false;
+  const label=PRIZES.find(x=>x[0]===p)[1];G.ev={n:G.ev.n+1,txt:''};
+  if(wins(t,G.called,p)){G.won[p]=name;G.ev.txt=`${name} wins ${label}!`;if(PRIZES.every(x=>G.won[x[0]]))G.phase='end'}else G.ev.txt=`Bogey! ${name}'s ${label} claim doesn't check out.`;
+  return true;
+}
+function hostPeers(ps){
+  const me=ps.find(p=>p.sameTab);if(me)O.me=me.peer;
+  const g=ps.filter(p=>!p.sameTab&&p.presence?.join===O.code).slice(0,30);
+  O.pl=[[O.me,nick],...g.map(p=>[p.peer,clean(p.presence.nick)])].filter(x=>x[0]);
+  let moved=false;
+  for(const p of g){const pr=p.presence;
+    if(G&&pr.tk&&pr.tk.gid===G.gid&&!O.tk[p.peer]&&okTicket(pr.tk.t))O.tk[p.peer]=pr.tk.t;// first ticket wins: no swapping mid-game
+    const c=pr.claim;if(c&&+c.n>(O.seen[p.peer]||0)){O.seen[p.peer]=+c.n;if(c.gid===G?.gid&&judge(p.peer,clean(pr.nick),c.p))moved=true}}
+  if(moved||JSON.stringify(O.pl)!==O.k)sync();
+}
+function sync(){O.k=JSON.stringify(O.pl);save();
+  if(G&&O.me&&!O.tk[O.me])O.tk[O.me]=myTicket().t;
+  O.r.presence({h:1,code:O.code,pl:O.pl,G:G&&{gid:G.gid,phase:G.phase,called:G.called,won:G.won,ev:G.ev}}).catch(()=>flash('Room update failed'));
+  lobbyPres();render();
+}
+function claimSend(p){if(!O||!G)return;const label=PRIZES.find(x=>x[0]===p)?.[1];
+  if(O.host){if(judge(O.me,nick,p))sync();return}
+  O.n=(O.n||0)+1;O.r.presence({claim:{n:O.n,gid:G.gid,p}}).catch(()=>flash('Claim not sent'));flash(`Claiming ${label}…`)}
+function fixG(g){if(!g||typeof g!=='object')return null;const called=(Array.isArray(g.called)?g.called:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=90).slice(0,90),won={};
+  for(const [k] of PRIZES)if(g.won&&g.won[k])won[k]=clean(g.won[k]);
+  return{gid:String(g.gid||'').slice(0,12),phase:g.phase==='end'?'end':'play',called:[...new Set(called)],won,ev:{n:+g.ev?.n|0,txt:String(g.ev?.txt||'').slice(0,120)}}}
+async function join(code){
+  code=String(code||'').trim().toLowerCase();if(!okCode(code))return flash('Type the room code first');
+  takeNick();const r=await room.join('hs-'+code).catch(()=>null);if(!r)return flash('Could not join');
+  G=null;O={r,host:false,code,me:null,pl:[],k:'',had:false,n:0,auto:ld('hs-autodab',false),ev:-1};
+  r.presence({nick,join:code}).catch(()=>{});
+  O.un=r.onPeers(ch=>{if(!O||O.r!==r)return;const me=ch.peers.find(p=>p.sameTab);if(me)O.me=me.peer;
+    const h=ch.peers.find(p=>!p.sameTab&&p.presence?.h===1&&p.presence.code===code);
+    if(!h){if(O.had){leave();flash('The host closed the room')}return}
+    const P=h.presence,k=JSON.stringify(P);if(k===O.k)return;O.k=k;O.had=true;
+    O.pl=(Array.isArray(P.pl)?P.pl:[]).slice(0,31).map(x=>[String(x?.[0]),clean(x?.[1])]);
+    const old=G?.gid;G=fixG(P.G);
+    if(G&&G.gid!==old){const t=myTicket();r.presence({tk:t}).catch(()=>{})}
+    wake(!!G&&G.phase==='play');render()},()=>{});
+  setTimeout(()=>{if(O&&O.r===r&&!O.had){leave();flash('No room with that code')}},9000);render();
+}
+function leave(){if(!O)return;const r=O.r;try{O.un?.();r.leave()?.catch?.(()=>{})}catch(e){}O=null;G=null;wake(false);lobbyPres();render()}
+function oRender(){
+  const top=`<div class="top"><button class="btn sm" data-o="leave">Leave</button><span class="note">Room <span class="code">${O.code}</span></span><span class="sp"></span>${G?`<span class="note">${G.called.length} of 90 called</span>`:''}</div>`;
+  if(!O.host&&!O.had){app.innerHTML=top+ART+`<p class="sub" style="text-align:center">Looking for room ${O.code}…</p>`;return}
+  if(G&&G.ev.n!==O.ev){if(O.ev>=0&&G.ev.txt){flash(G.ev.txt);tone(G.ev.txt.startsWith('Bogey')?200:880,.3)}O.ev=G.ev.n}
+  if(!G){app.innerHTML=top+ART+`<section class="card"><h2>Players (${O.pl.length})</h2><div class="pp">${O.pl.map(p=>`<span>${esc(p[1])}${p[0]===O.me?' (you)':''}</span>`).join('')}</div>
+      <p class="note">${O.host?`Friends open this page, tap Online room, and join code <b class="code">${O.code}</b>. Everyone gets a ticket when you start.`:'Waiting for the host to start the game.'}</p></section>
+      ${O.host?setCard()+'<button class="btn p big" data-a="new">Deal tickets and start</button>':''}`;return}
+  const t=myTicket().t,called=new Set(G.called),marks=new Set(ld(mkKey(),[]));
+  const n=G.called.at(-1);
+  const tk=`<div class="ticket"><header><span>${esc(nick)}'s ticket</span><span>Game ${esc(G.gid)}</span></header><div class="tg">${t.map(x=>x?`<button data-a="dab" data-v="${x}" class="${O.auto&&called.has(x)||marks.has(x)?'m':''}" aria-pressed="${O.auto&&called.has(x)||marks.has(x)}">${x}</button>`:'<i></i>').join('')}</div></div>`;
+  const pz=`<div class="prizes">${PRIZES.map(([k,l])=>`<button data-a="claim" data-v="${k}" ${G.won[k]||G.phase!=='play'?'disabled':''}>${l}<small>${G.won[k]?esc(G.won[k]):'Claim'}</small></button>`).join('')}</div>`;
+  if(G.phase==='end'){app.innerHTML=top+`<section class="card" style="text-align:center"><h1>Game over</h1><p class="sub">${G.called.length} numbers called.</p></section>
+      <section class="card win">${PRIZES.map(([k,l])=>`<div><span>${l}</span><b>${G.won[k]?esc(G.won[k]):'Not claimed'}</b></div>`).join('')}</section>${tk}
+      ${O.host?'<button class="btn p big" data-a="new">New game, new tickets</button><button class="btn" data-a="lobby">Back to lobby</button>':'<p class="note" style="text-align:center">Waiting for the host to deal a new game.</p>'}`;return}
+  app.innerHTML=top+caller()+(O.host?hostCtl():`<div class="top" style="justify-content:center"><button class="chip" data-a="speak" aria-pressed="${cfg.speak}">Read aloud</button></div>`)+tk+
+    `<div class="top"><span class="lab">Claim a prize</span><span class="sp"></span><button class="chip" data-a="autodab" aria-pressed="${O.auto}">Auto-dab</button></div>${pz}
+    <details class="card"><summary>All called numbers</summary>${boardHtml()}</details>${O.host?'<button class="btn sm" data-a="new">Restart with new tickets</button>':''}`;
+  if(n&&n!==said){said=n;say(n)}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const a=b.dataset.o,v=b.dataset.v;
+  if(a==='create')return room&&create();
+  if(a==='join')return room&&join(v||$('#code')?.value);
+  if(a==='leave')leave();
+});
+
+window.claude?.hot?.snapshot?.(()=>({G:O?null:G}));
+const boot=d=>{if(d&&d.G)G=d.G;if(G)G.nextAt=Date.now()+cfg.every*1000;if(G&&G.phase==='play')wake(true);render();
+  Promise.resolve((window.claude||(()=>{try{return parent!==window?parent.claude:null}catch(e){return null}})())?.use?.('room')).catch(()=>null).then(r=>{room=r||null;
+    if(room){room.presence({nick}).catch(()=>{});room.onPeers(ch=>{rooms=ch.peers.filter(p=>!p.sameTab&&p.presence?.tbl?.on&&p.presence.tbl.g==='hs'&&okCode(p.presence.tbl.code)).map(p=>({code:p.presence.tbl.code,nick:clean(p.presence.tbl.nick),n:+p.presence.tbl.n||0}));
+      const el=$('#rooms'),h=roomsHtml();if(el&&el.dataset.k!==h){el.dataset.k=h;el.innerHTML=h}},()=>{})}
+    if(!O&&!G)render()})};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__h={get G(){return G},get O(){return O},ticket,okTicket,wins};
+}
+</script>
+</body>
+</html>

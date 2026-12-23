@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guess the Song</title>
+<meta name="claude:search" content="Guess the Tamil film song from three clues: the shape of its opening line with one word showing, then the composer and year, then the movie. Sing it or name it for 3, 2 or 1 points, with a bonus for singing the next line. Over 150 songs from M. S. Viswanathan and Ilaiyaraaja to A. R. Rahman and Anirudh, filtered by era or composer. Play on one phone or in an online room where everyone types their guess. Neon cassette and vinyl look on a dark teal stage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04262b;--card:#ffffff12;--line:#ffffff2b;--ink:#f3fffd;--mute:#9fd6cf;--neo:#ff3d81;--gold:#ffc83d;--aqua:#2ef2d0;--ok:#2ed47a;--no:#ff4d6d}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(70% 45% at 100% 0,#0d6b6b,#0000),radial-gradient(60% 40% at 0 100%,#5a0d3a,#0000),var(--bg) fixed;color:var(--ink);font:17px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+h1{font:400 clamp(36px,10vw,54px)/1 Righteous,sans-serif;margin:0;color:var(--neo);text-shadow:0 0 18px #ff3d8199,0 0 2px #fff}
+h2{font-weight:800;font-size:23px;line-height:1.1;margin:0}
+p{margin:0}.sub{color:var(--mute)}.note{font-size:14px;color:var(--mute)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sp{flex:1}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:52px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:18px}
+.btn.p{background:var(--aqua);color:#032b26;border:0;box-shadow:0 0 0 3px #2ef2d033,0 6px 18px #2ef2d044}
+.btn.p:active{transform:scale(.98)}
+.btn.wide{width:100%;min-height:64px;font-size:21px}
+.btn.sm{min-height:44px;padding:0 14px;font-size:16px}
+.btn.ic{width:44px;padding:0;font-size:22px}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}
+.lab{font-weight:700;color:var(--mute);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:none;font-weight:700;font-size:16px}
+.chip[aria-pressed=true]{background:var(--gold);color:#2a1a00;border-color:var(--gold)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.tabs button{min-height:48px;border-radius:12px;border:0;background:none;font-weight:800;font-size:17px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--neo);color:#fff}
+input[type=text]{min-height:50px;border-radius:12px;border:1px solid var(--line);background:#0000003a;padding:0 12px;font:inherit;font-size:17px;width:100%}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+ol{margin:6px 0 0;padding-left:22px;color:var(--mute)}li{margin:3px 0}
+.art{display:block;width:min(56vw,220px);margin:0 auto}
+.spin{animation:spin 6s linear infinite;transform-origin:100px 100px}@keyframes spin{to{transform:rotate(360deg)}}
+.clues{display:grid;gap:10px}
+.clue{border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,#ffffff1f,#ffffff0a);border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.clue b{font:400 22px/1 Righteous,sans-serif;color:var(--gold)}
+.clue span{font-weight:800;font-size:clamp(18px,5vw,22px);line-height:1.2;overflow-wrap:anywhere}
+.clue small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.clue.off{background:none;border-style:dashed;color:#ffffff66}.clue.off b{color:#ffffff55}
+.clue.new{animation:in .4s cubic-bezier(.2,.9,.3,1.3)}@keyframes in{from{transform:translateY(-10px) scale(.95);opacity:0}}
+.line{font:400 clamp(22px,6.4vw,30px)/1.3 Righteous,sans-serif;letter-spacing:.04em;word-spacing:.3em;color:var(--aqua);overflow-wrap:anywhere}
+.pts{font-weight:800;color:var(--gold);text-align:center}
+.bar{height:10px;border-radius:999px;background:#ffffff1c;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--gold),var(--neo))}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.opts button{min-height:58px;border-radius:14px;border:0;background:#fff;color:#2b1060;font:700 16px/1.15 inherit;padding:6px 10px}.opts button:disabled{cursor:default;opacity:.55}.opts button.x{opacity:.3;text-decoration:line-through}
+.name{font:400 clamp(28px,8vw,42px)/1.1 Righteous,sans-serif;color:var(--gold);text-align:center;margin:0;overflow-wrap:anywhere}
+.score{display:grid;gap:6px}.score div{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:#ffffff10}
+.score em{font-style:normal;font-size:14px;color:var(--aqua)}
+.code{font-weight:800;color:var(--gold);letter-spacing:.08em}
+.pp{display:flex;flex-wrap:wrap;gap:6px}.pp span{padding:2px 12px;border-radius:999px;background:#ffffff1c;font-weight:700}
+.pp span.ok{background:var(--ok);color:#06210f}
+.guess{display:flex;gap:8px}.guess input{flex:1;width:auto}
+.fb{text-align:center;font-weight:800;min-height:1.4em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#032b26;border:2px solid var(--aqua);border-radius:999px;padding:10px 18px;font-weight:700;z-index:9;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Guess the Song</h1><p class="sub">Loading…</p></main>
+<script>
+{
+// Tamil film songs: [title (its opening words), movie, year, composer]
+const VR='Viswanathan–Ramamoorthy',MSV='M. S. Viswanathan',IR='Ilaiyaraaja',AR='A. R. Rahman',AN='Anirudh',HJ='Harris Jayaraj',YU='Yuvan Shankar Raja';
+const SONGS=[
+["Achcham Enbadhu Madamaiyada","Mannadhi Mannan",1960,VR],["Malarndhum Malaraadha","Pasamalar",1961,VR],["Ponnonru Kanden","Padithal Mattum Podhuma",1962,VR],["Ullathil Nalla Ullam","Karnan",1964,VR],["Naan Aanaiyittal","Enga Veettu Pillai",1965,VR],["Paattum Naane","Thiruvilaiyadal",1965,"K. V. Mahadevan"],
+["Naan Paarthathile","Anbe Vaa",1966,MSV],["Madhavi Pon Mayilaal","Iru Malargal",1967,MSV],["Pon Magal Vandhaal","Sorgam",1970,MSV],["Aval Oru Navarasa Nadagam","Ulagam Sutrum Valiban",1973,MSV],["Engeyum Eppothum","Ninaithale Inikkum",1979,MSV],["Sippi Irukkuthu","Varumayin Niram Sivappu",1980,MSV],
+["Senthoora Poove","16 Vayathinile",1977,IR],["Ninaivo Oru Paravai","Sigappu Rojakkal",1978,IR],["En Iniya Pon Nilave","Moodu Pani",1980,IR],["Aasaiya Kaathula Thoodhu Vittu","Johnny",1980,IR],["Andhi Mazhai Pozhigiradhu","Raja Paarvai",1981,IR],["Putham Pudhu Kaalai","Alaigal Oivathillai",1981,IR],["Kaadhal Oviyam","Alaigal Oivathillai",1981,IR],
+["Ilaya Nila","Payanangal Mudivathillai",1982,IR],["Kanne Kalaimane","Moondram Pirai",1982,IR],["Ilamai Itho Itho","Sakalakala Vallavan",1982,IR],["Pothi Vacha Malliga Mottu","Mann Vasanai",1983,IR],["Rasathi Unna","Vaidehi Kaathirunthal",1984,IR],["Kadhalin Deepam Ondru","Thambikku Endha Ooru",1984,IR],["Poongaatru Thirumbuma","Mudhal Mariyathai",1985,IR],
+["Mandram Vandha Thendralukku","Mouna Ragam",1986,IR],["Nilaave Vaa","Mouna Ragam",1986,IR],["Chinna Chinna Vanna Kuyil","Mouna Ragam",1986,IR],["Vikram Vikram","Vikram",1986,IR],["En Jodi Manja Kuruvi","Vikram",1986,IR],["Vaa Vennila","Mella Thirandhathu Kadhavu",1986,IR],["Ennamma Kannu","Mr. Bharath",1986,IR],
+["Thenpandi Cheemayile","Nayakan",1987,IR],["Nee Oru Kadhal Sangeetham","Nayakan",1987,IR],["Raja Raja Chozhan","Rettai Vaal Kuruvi",1987,IR],["Ninukkori Varanam","Agni Natchathiram",1988,IR],["Thoongadha Vizhigal Rendu","Agni Natchathiram",1988,IR],["Poove Sempoove","Solla Thudikuthu Manasu",1988,IR],["Valaiyosai","Sathya",1988,IR],
+["Raja Kaiya Vacha","Apoorva Sagodharargal",1989,IR],["Unna Nenachen","Apoorva Sagodharargal",1989,IR],["Kalyaana Thaen Nila","Mounam Sammadham",1990,IR],["Rakkamma Kaiya Thattu","Thalapathi",1991,IR],["Sundari Kannal Oru Sethi","Thalapathi",1991,IR],["Kaattukuyilu","Thalapathi",1991,IR],["Kanmani Anbodu","Guna",1991,IR],
+["Inji Iduppazhaga","Thevar Magan",1992,IR],["Potri Paadadi Ponne","Thevar Magan",1992,IR],["Oh Butterfly","Meera",1992,IR],["Thendral Vanthu Theendum Pothu","Avatharam",1995,IR],["Nee Partha Parvaikku","Hey Ram",2000,IR],
+["Chinna Chinna Aasai","Roja",1992,AR],["Kadhal Rojave","Roja",1992,AR],["Rukkumani Rukkumani","Roja",1992,AR],["Pudhu Vellai Mazhai","Roja",1992,AR],["Konjam Nilavu","Thiruda Thiruda",1993,AR],["Ottagathai Kattiko","Gentleman",1993,AR],["Chikku Bukku Rayile","Gentleman",1993,AR],["Usilampatti Penkutti","Gentleman",1993,AR],
+["Mukkala Mukkabla","Kaadhalan",1994,AR],["Urvasi Urvasi","Kaadhalan",1994,AR],["Ennavale Adi Ennavale","Kaadhalan",1994,AR],["Kannalane","Bombay",1995,AR],["Uyire Uyire","Bombay",1995,AR],["Thillana Thillana","Muthu",1995,AR],["Oruvan Oruvan Mudhalali","Muthu",1995,AR],
+["Mustafa Mustafa","Kadhal Desam",1996,AR],["Kalluri Saalai","Kadhal Desam",1996,AR],["Telephone Manipol","Indian",1996,AR],["Akkadanu Naanga","Indian",1996,AR],["Pachai Kiligal","Indian",1996,AR],["Kappaleri Poyaachu","Indian",1996,AR],
+["Vennilave Vennilave","Minsara Kanavu",1997,AR],["Strawberry Kanne","Minsara Kanavu",1997,AR],["Poo Pookkum Osai","Minsara Kanavu",1997,AR],["Anbendra Mazhayile","Minsara Kanavu",1997,AR],["Kannodu Kanbathellam","Jeans",1998,AR],["Columbus Columbus","Jeans",1998,AR],["Anbe Anbe","Jeans",1998,AR],
+["Mudhalvane","Mudhalvan",1999,AR],["Shakalaka Baby","Mudhalvan",1999,AR],["En Swasa Kaatre","En Swasa Kaatre",1999,AR],["Alaipayuthey Kanna","Alaipayuthey",2000,AR],["Snehithane","Alaipayuthey",2000,AR],["Pachai Nirame","Alaipayuthey",2000,AR],["Kadhal Sadugudu","Alaipayuthey",2000,AR],["Evano Oruvan","Alaipayuthey",2000,AR],
+["Oru Deivam Thantha Poove","Kannathil Muthamittal",2002,AR],["Ale Ale","Boys",2003,AR],["Sahana","Sivaji",2007,AR],["Vaaji Vaaji","Sivaji",2007,AR],["Athiradee","Sivaji",2007,AR],["Balleilakka","Sivaji",2007,AR],["Hosanna","Vinnaithaandi Varuvaayaa",2010,AR],["Mannipaaya","Vinnaithaandi Varuvaayaa",2010,AR],["Aaromale","Vinnaithaandi Varuvaayaa",2010,AR],
+["Usure Pogudhey","Raavanan",2010,AR],["Kilimanjaro","Enthiran",2010,AR],["Irumbile Oru Irudhaiyam","Enthiran",2010,AR],["Arima Arima","Enthiran",2010,AR],["Kaadhal Anukkal","Enthiran",2010,AR],["Nenjukkule","Kadal",2013,AR],["Ennodu Nee Irundhaal","I",2015,AR],["Pookkalae Sattru Oyivedungal","I",2015,AR],["Mental Manadhil","OK Kanmani",2015,AR],
+["Azhagiye","Kaatru Veliyidai",2017,AR],["Mersal Arasan","Mersal",2017,AR],["Aalaporaan Thamizhan","Mersal",2017,AR],["Mazhai Kuruvi","Chekka Chivantha Vaanam",2018,AR],["Simtaangaran","Sarkar",2018,AR],["Singappenney","Bigil",2019,AR],["Verithanam","Bigil",2019,AR],["Ponni Nadhi","Ponniyin Selvan: I",2022,AR],["Ratchasa Mamaney","Ponniyin Selvan: I",2022,AR],["Aga Naga","Ponniyin Selvan: II",2023,AR],
+["Naan Autokaaran","Baashha",1995,"Deva"],["Ra Ra Ramaiya","Baashha",1995,"Deva"],["Vandhenda Paalkaaran","Annamalai",1992,"Deva"],["Nalam Nalamariya","Kadhal Kottai",1996,"Deva"],
+["Vaseegara","Minnale",2001,HJ],["Venmathi Venmathiye","Minnale",2001,HJ],["Ondra Renda Aasaigal","Kaakha Kaakha",2003,HJ],["Uyirin Uyire","Kaakha Kaakha",2003,HJ],["Suttum Vizhi Sudare","Ghajini",2005,HJ],["Oru Maalai","Ghajini",2005,HJ],["Nenjukkul Peidhidum","Vaaranam Aayiram",2008,HJ],["Mundhinam Paarthene","Vaaranam Aayiram",2008,HJ],["Adiye Kolluthe","Vaaranam Aayiram",2008,HJ],["Anbe En Anbe","Dhaam Dhoom",2008,HJ],
+["Pala Palakkura","Ayan",2009,HJ],["Vizhi Moodi","Ayan",2009,HJ],["Ennamo Edho","Ko",2011,HJ],["Yamma Yamma","7 Aum Arivu",2011,HJ],["Google Google","Thuppakki",2012,HJ],["Adhaaru Adhaaru","Yennai Arindhaal",2015,HJ],
+["Yaar Yaar Sivam","Anbe Sivam",2003,"Vidyasagar"],["Appadi Podu","Ghilli",2004,"Vidyasagar"],["Kokkarakko","Ghilli",2004,"Vidyasagar"],["Arjunaru Villu","Ghilli",2004,"Vidyasagar"],["Kaatrin Mozhi","Mozhi",2007,"Vidyasagar"],
+["Thottu Thottu Pogum Thendral","Kaadhal Kondein",2003,YU],["Ninaithu Ninaithu Parthen","7G Rainbow Colony",2004,YU],["Kanaa Kaanum Kaalangal","7G Rainbow Colony",2004,YU],["Oru Naalil","Pudhupettai",2006,YU],["My Name Is Billa","Billa",2007,YU],["Thuli Thuli","Paiyaa",2010,YU],["Adada Mazhaida","Paiyaa",2010,YU],["En Kadhal Solla","Paiyaa",2010,YU],["Vilayaadu Mankatha","Mankatha",2011,YU],["Rowdy Baby","Maari 2",2018,YU],
+["Why This Kolaveri Di","3",2012,AN],["Po Nee Po","3",2012,AN],["Kannazhaga","3",2012,AN],["Ethir Neechal","Ethir Neechal",2013,AN],["Udhungada Sangu","Velaiilla Pattadhari",2014,AN],["Selfie Pulla","Kaththi",2014,AN],["Don'u Don'u Don'u","Maari",2015,AN],["Aaluma Doluma","Vedalam",2015,AN],["Thangamey","Naanum Rowdy Dhaan",2015,AN],["Neeyum Naanum","Naanum Rowdy Dhaan",2015,AN],
+["Remo Nee Kadhalan","Remo",2016,AN],["Marana Mass","Petta",2019,AN],["Vaathi Coming","Master",2021,AN],["Chellamma","Doctor",2021,AN],["Arabic Kuthu","Beast",2022,AN],["Pathala Pathala","Vikram",2022,AN],["Jalabulajangu","Don",2022,AN],["Megham Karukatha","Thiruchitrambalam",2022,AN],["Thenmozhi","Thiruchitrambalam",2022,AN],
+["Kaavaalaa","Jailer",2023,AN],["Hukum","Jailer",2023,AN],["Naa Ready","Leo",2023,AN],["Badass","Leo",2023,AN],["Manasilaayo","Vettaiyan",2024,AN],
+["Neruppu Da","Kabali",2016,"Santhosh Narayanan"],["Maya Nadhi","Kabali",2016,"Santhosh Narayanan"],["Kannamma","Kaala",2018,"Santhosh Narayanan"],["Rakita Rakita","Jagame Thandhiram",2021,"Santhosh Narayanan"],
+["Yathe Yathe","Aadukalam",2011,"G. V. Prakash Kumar"],["Otha Sollaala","Aadukalam",2011,"G. V. Prakash Kumar"],["Pirai Thedum","Mayakkam Enna",2011,"G. V. Prakash Kumar"],["Kaattu Payale","Soorarai Pottru",2020,"G. V. Prakash Kumar"],["Mannurunda","Soorarai Pottru",2020,"G. V. Prakash Kumar"],
+["Sollitaley Ava Kaadhala","Kumki",2012,"D. Imman"],["Ayyayayo Aananthame","Kumki",2012,"D. Imman"],["Kannaana Kanney","Viswasam",2019,"D. Imman"],["Adchithooku","Viswasam",2019,"D. Imman"],
+["Naakka Mukka","Kadhalil Vizhunthen",2008,"Vijay Antony"],["Unnai Kaanadhu Naan","Vishwaroopam",2013,"Shankar–Ehsaan–Loy"],["Kaathalae Kaathalae","96",2018,"Govind Vasantha"]];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const now=()=>Date.now(),PTS=[3,2,1];
+console.assert(new Set(SONGS.map(s=>s[0])).size===SONGS.length,'song listed twice');
+const ERAS=[['all','All years',()=>true],['old','Before 1990',y=>y<1990],['90s','1990s',y=>y>=1990&&y<2000],['00s','2000s',y=>y>=2000&&y<2010],['new','2010 onwards',y=>y>=2010]];
+const OLD=[MSV,VR,'K. V. Mahadevan'],COMP=[['all','Everyone',()=>true],['ir','Ilaiyaraaja',c=>c===IR],['ar','A. R. Rahman',c=>c===AR],['an','Anirudh',c=>c===AN],['old','MSV & golden era',c=>OLD.includes(c)],['more','Harris, Yuvan & others',c=>![IR,AR,AN,...OLD].includes(c)]];
+const pick=(L,k)=>(L.find(e=>e[0]===k)||L[0])[2];
+const DEF={mode:'one',names:['Player 1','Player 2','Player 3'],rounds:10,ms:10,era:'all',comp:'all',sing:true,sound:true,used:[]};
+let cfg={...DEF,...ld('sg-cfg',{})},G=ld('sg-game',null),ac=null,lock=null;
+const save=()=>{if(O&&!O.host)return;sv('sg-cfg',cfg);sv('sg-game',O?null:G)};
+const pool=()=>{const e=pick(ERAS,cfg.era),c=pick(COMP,cfg.comp),p=SONGS.filter(s=>e(s[2])&&c(s[3]));return p.length>=3?p:SONGS};
+
+// clue 1: the opening line's shape with its longest later word showing; clue 2: composer and year; clue 3: the movie
+function shape(t){const w=t.split(' ');if(w.length===1){const k=Math.ceil(t.length/2);return t.slice(0,k)+'_'.repeat(t.length-k)}
+  let k=1;w.forEach((x,i)=>{if(i&&x.length>w[k].length)k=i});return w.map((x,i)=>i===k?x:'_'.repeat(x.replace(/[^A-Za-z]/g,'').length||1)).join(' ')}
+const cluesOf=s=>[['Opening line',shape(s[0])],['Music',`${s[3]} · ${s[2]}`],['Movie',s[1]]];
+function question(){const p=pool(),fresh=p.filter(s=>!cfg.used.includes(s[0])),list=fresh.length?fresh:p,s=list[Math.random()*list.length|0];
+  cfg.used=(fresh.length?cfg.used:[]).concat(s[0]).slice(-150);
+  // three other titles for one-phone answers: same composer first, then nearest year
+  const near=SONGS.filter(x=>x!==s&&x[0]!==s[0]).sort((a,b)=>(a[3]!==s[3])-(b[3]!==s[3])||Math.abs(a[2]-s[2])-Math.abs(b[2]-s[2])).slice(0,8);
+  const opts=shuffle([s[0],...shuffle(near).slice(0,3).map(x=>x[0])]);return{title:s[0],clues:cluesOf(s),opts,correct:opts.indexOf(s[0])}}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// a typed guess matches when it is close to the title once spelling variants are folded together
+const fold=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z]/g,'').replace(/zh/g,'l').replace(/(.)h/g,'$1').replace(/[aeiouy]+/g,m=>m[0]).replace(/d/g,'t').replace(/g/g,'k').replace(/b/g,'p').replace(/w/g,'v').replace(/(.)\1+/g,'$1');
+function lev(a,b){let r=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(r[j]+1,r[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return r[b.length]}
+const matches=(g,t)=>{const a=fold(g),b=fold(t);return a.length>=Math.min(3,b.length)&&lev(a,b)<=Math.max(1,Math.round(b.length*.25))};
+console.assert(matches('why this kolaveri','Why This Kolaveri Di')&&matches('Kaadhal Rojaave','Kadhal Rojave')&&matches('rakamma kaiya thatu','Rakkamma Kaiya Thattu')&&matches('hosana','Hosanna')&&!matches('Chinna Chinna Aasai','Kadhal Rojave')&&!matches('rakkamma','Rakkamma Kaiya Thattu')&&!matches('','Sahana'),'matcher');
+
+function tone(f,d,v=.12){if(!cfg.sound)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+function flash(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>t.hidden=true,2800)}
+const ART=`<svg class="art" viewBox="0 0 200 200" aria-hidden="true"><g class="spin"><circle cx="100" cy="100" r="92" fill="#111"/>${[80,68,56].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#ffffff14" stroke-width="2"/>`).join('')}<circle cx="100" cy="100" r="34" fill="#ff3d81"/><path d="M100 66a34 34 0 0 1 34 34" stroke="#ffc83d" stroke-width="8" fill="none"/><circle cx="100" cy="100" r="5" fill="#04262b"/></g><path d="M150 40v62a14 14 0 1 1-8-12V52l-30 8v52a14 14 0 1 1-8-12V54z" fill="#2ef2d0"/></svg>`;
+const clueList=(cl,shown)=>`<div class="clues">${cl.map((c,i)=>i<shown?`<div class="clue${i===shown-1?' new':''}"><b>${i+1}</b>${i?`<span><small>${esc(c[0])}</small>${esc(c[1])}</span>`:`<span><small>${esc(c[0])}</small><span class="line">${esc(c[1])}</span></span>`}</div>`:`<div class="clue off"><b>${i+1}</b><span>${esc(c[0])} · ${PTS[i]} pt${i<2?'s':''}</span></div>`).join('')}</div>`;
+const board=rows=>`<div class="card score"><span class="lab">Scores</span>${rows.sort((a,b)=>b[1]-a[1]).map(([n,s,x])=>`<div><span>${esc(n)}</span><em>${x||''}</em><b>${s}</b></div>`).join('')}</div>`;
+const chips=(a,list,cur)=>`<div class="seg">${list.map(([v,l])=>`<button class="chip" data-a="${a}" data-v="${v}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join('')}</div>`;
+const tog=(a,on,l)=>`<button class="chip" data-a="tog" data-v="${a}" aria-pressed="${on}">${l}</button>`;
+const settings=online=>`<section class="card"><h2>Settings</h2>
+  <span class="lab">Songs per game</span>${chips('rounds',[5,10,15,20].map(r=>[r,r]),cfg.rounds)}
+  ${online?`<span class="lab">Time per clue</span>${chips('ms',[7,10,15,20].map(s=>[s,s+' sec']),cfg.ms)}`:''}
+  <span class="lab">Years</span>${chips('era',ERAS.map(e=>[e[0],e[1]]),cfg.era)}
+  <span class="lab">Composer (${pool().length} songs)</span>${chips('comp',COMP.map(e=>[e[0],e[1]]),cfg.comp)}
+  <span class="lab">Extras</span><div class="seg">${online?'':tog('sing',cfg.sing,'🎤 Sing-the-next-line bonus')}${tog('sound',cfg.sound,'🔊 Sound')}</div></section>`;
+
+// ---- one phone: quiz master shows clues, reveals, then taps who got it
+function oneStart(){G={round:1,q:question(),shown:1,phase:'clue',scores:Object.fromEntries(cfg.names.map(n=>[n,0])),win:null,bonus:null};wake(true)}
+function render(){
+  if(O)return oRender();
+  if(!G)return setup();
+  const q=G.q,top=`<div class="top"><button class="btn sm" data-a="menu">Menu</button><span class="sp"></span><span class="note">Song ${G.round} of ${cfg.rounds}</span></div>`;
+  if(G.phase==='clue'){
+    const CH=true;app.innerHTML=top+`<p class="pts">Sing it or name it · worth ${PTS[G.shown-1]} point${G.shown<3?'s':''}</p>${clueList(q.clues,G.shown)}
+      ${q.buzz?`<div class="opts">${q.opts.map((o,i)=>`<button ${q.buzz&&!(q.wrong||[]).includes(i)?`data-a="ans" data-v="${i}"`:'disabled'}${(q.wrong||[]).includes(i)?' class="x"':''}>${esc(o)}</button>`).join('')}</div>`:''}<section class="card">${q.buzz?`<span class="lab">${esc(q.buzz)} is answering: ${CH?'tap the song they said':'were they right?'}</span><div class="who">${CH?'':'<button class="btn sm p" data-a="judge" data-v="1">✓ Right</button><button class="btn sm" data-a="judge" data-v="0">✗ Wrong</button>'}<button class="btn sm" data-a="unbuzz">Cancel</button></div>`:`<span class="lab">Who's answering?</span><div class="who">${cfg.names.map(n=>`<button class="btn sm" data-a="got" data-v="${esc(n)}" ${(q.out||[]).includes(n)?'disabled style="opacity:.4;text-decoration:line-through"':''}>${esc(n)}</button>`).join('')}</div>`}</section>
+      <div class="top">${G.shown<3?'<button class="btn p" data-a="clue" style="flex:1">Next clue</button>':''}<button class="btn" data-a="reveal" style="flex:1">Reveal the song</button></div>`;
+  }else if(G.phase==='reveal'){
+    const pts=PTS[G.shown-1],asked=G.win&&cfg.sing&&G.bonus===null;
+    app.innerHTML=top+`<section class="card" style="text-align:center"><p class="lab">The song is</p><p class="name">${esc(q.title)}</p><p class="sub">${esc(q.clues[2][1])} · ${esc(q.clues[1][1])}</p></section>
+      ${G.win===null?`<section class="card"><span class="lab">Who got it first? (${pts} point${pts>1?'s':''})</span><div class="who">${cfg.names.map(n=>`<button class="btn sm" data-a="got" data-v="${esc(n)}">${esc(n)}</button>`).join('')}<button class="btn sm" data-a="got" data-v="">Nobody</button></div></section>`
+      :asked?`<section class="card" style="text-align:center"><p class="pts">🎤 ${esc(G.win)}, sing the next line for +1!</p><div class="top"><button class="btn p" data-a="bonus" data-v="1" style="flex:1">Sang it! +1</button><button class="btn" data-a="bonus" data-v="0" style="flex:1">Couldn't</button></div></section>`
+      :`<p class="sub" style="text-align:center">${G.win?`${esc(G.win)} gets ${pts+(G.bonus?1:0)}!`:'Nobody got it this time.'}</p>`}
+      ${board(Object.entries(G.scores))}${G.win===null||asked?'':`<button class="btn p wide" data-a="nexth">${G.round<cfg.rounds?'Next song':'Final scores'}</button>`}`;
+  }else{
+    const r=Object.entries(G.scores).sort((a,b)=>b[1]-a[1]);
+    app.innerHTML=ART+`<p class="name">${esc(r[0][0])} wins!</p>${board(r)}<button class="btn p wide" data-a="again">Play again</button><button class="btn" data-a="menu">Change players or settings</button>`;
+  }
+}
+const HOW=`<details class="card"><summary>How to play</summary><ol><li>Clue 1 shows the song's opening line as blanks with one word filled in. Clue 2 gives the composer and year. Clue 3 names the movie.</li><li>Sing it or name it after clue 1 for 3 points, clue 2 for 2, clue 3 for 1.</li><li>One phone: the quiz master reveals the song and taps who got it first. With the bonus on, they win 1 more point for singing the next line.</li><li>Online: everyone types the song name on their own phone. Spelling doesn't have to be perfect, and you can keep guessing until the time runs out.</li></ol></details>`;
+function setup(){
+  const on=cfg.mode==='online',n=cfg.names.length;
+  app.innerHTML=`<header><h1>Guess the Song</h1><p class="sub">${SONGS.length} Tamil film songs, from MSV to Anirudh. Three clues each.</p></header>${ART}
+  <div class="tabs" role="tablist"><button role="tab" data-a="mode" data-v="one" aria-selected="${!on}">One phone</button><button role="tab" data-a="mode" data-v="online" aria-selected="${on}">Everyone's phone</button></div>
+  ${on?onlineCard():`<section class="card"><div class="top"><h2>Players</h2><span class="sp"></span><button class="btn ic" data-a="n" data-v="-1" aria-label="Fewer players" ${n<=1?'disabled':''}>−</button><b style="font-size:22px">${n}</b><button class="btn ic" data-a="n" data-v="1" aria-label="More players" ${n>=8?'disabled':''}>+</button></div>
+    <div class="names">${cfg.names.map((x,i)=>`<input type="text" data-i="${i}" value="${esc(x)}" maxlength="14" aria-label="Player ${i+1} name">`).join('')}</div></section>
+    ${settings(false)}<button class="btn p wide" data-a="start">Start</button>`}${HOW}`;
+}
+app.addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){cfg.names[+i]=e.target.value.slice(0,14)||`Player ${+i+1}`;save()}});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='guess')guessSend()});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+  if(ac?.state==='suspended')ac.resume();
+  if(a==='guess')return guessSend();
+  if(O&&!O.host)return;
+  if(a==='mode')cfg.mode=v;else if(a==='rounds')cfg.rounds=+v;else if(a==='ms')cfg.ms=+v;
+  else if(a==='era'&&ERAS.some(x=>x[0]===v))cfg.era=v;else if(a==='comp'&&COMP.some(x=>x[0]===v))cfg.comp=v;
+  else if(a==='tog'&&['sing','sound'].includes(v))cfg[v]=!cfg[v];
+  else if(a==='n'){const n=cfg.names.length+ +v;if(n<1||n>8)return;if(+v>0)cfg.names.push(`Player ${n}`);else cfg.names.pop()}
+  else if(O)return hostAct(a);
+  else if(a==='start'||a==='again')oneStart();
+  else if(a==='menu'){G=null;wake(false)}
+  else if(a==='clue'&&G?.phase==='clue'&&G.shown<3){G.shown++;tone(520,.08)}
+  else if(a==='reveal'&&G?.phase==='clue'){G.phase='reveal';G.win='';tone(700,.2)}
+  else if(G?.phase==='clue'&&['got','unbuzz','ans'].includes(a)){const q=G.q,CH=true;if(0);
+    else if(a==='got'&&v in G.scores&&!(q.out||[]).includes(v))q.buzz=v;
+    else if(a==='unbuzz')q.buzz=null;
+    else if(q.buzz&&((a==='ans'&&CH)||(a==='judge'&&!CH))){const right=a==='ans'?+v===q.correct:v==='1';
+      if(right){const v=q.buzz;G.win=v;G.scores[v]+=PTS[G.shown-1];G.phase='reveal';tone(660,.15);setTimeout(()=>tone(880,.25),120)}
+      else{(q.out=q.out||[]).push(q.buzz);if(a==='ans')(q.wrong=q.wrong||[]).push(+v);flash(`Wrong! ${q.buzz} is out for this one`);tone(220,.3);q.buzz=null;if(q.out.length>=cfg.names.length){G.phase='reveal';G.win='';G.timeup=false}}}}
+  else if(a==='got'&&G?.phase==='reveal'&&G.win===null){if(v in G.scores){G.win=v;G.scores[v]+=PTS[G.shown-1];tone(660,.15);setTimeout(()=>tone(880,.25),120)}else G.win=''}
+  else if(a==='bonus'&&G?.win&&G.bonus===null){G.bonus=v==='1';if(G.bonus)G.scores[G.win]++}
+  else if(a==='nexth'&&G?.phase==='reveal'){if(G.round>=cfg.rounds){G.phase='end';wake(false)}else Object.assign(G,{round:G.round+1,q:question(),shown:1,phase:'clue',win:null,bonus:null})}
+  if(O&&O.host)sync();else{save();render()}
+});
+
+// ---- online: host's presence holds the clues (never the title until the reveal); guests' presence holds {nick, join, ans:{r,n,t}}
+let room,O=null,rooms=[],nick=ld('sg-nick',''),tick=null;
+const clean=s=>String(s||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,60)||'Player';
+const okCode=c=>/^[a-z0-9]{3,10}$/.test(String(c));
+const roomsHtml=()=>rooms.length?`<span class="lab">Open rooms</span><div class="seg">${rooms.map(t=>`<button class="btn sm" data-o="join" data-v="${t.code}">${esc(t.nick)}'s room · ${t.n}</button>`).join('')}</div>`:'';
+function onlineCard(){
+  if(room===undefined)return `<section class="card"><h2>Play online</h2><p class="note">Connecting…</p></section>`;
+  if(!room)return `<section class="card"><h2>Play online</h2><p class="note">Cannot reach the Semma game server. Check your internet connection and try again.</p></section>`;
+  return `<section class="card"><h2>Play online</h2><p class="note">Everyone types their guess on their own phone. Clues appear on a shared timer.</p>
+    <label class="lab" for="nick">Your name</label><input type="text" id="nick" maxlength="16" value="${esc(nick)}" autocomplete="nickname">
+    <button class="btn p" data-o="create">Create a room</button>
+    <div class="top"><input type="text" id="code" placeholder="Room code" maxlength="10" autocapitalize="off" autocomplete="off" aria-label="Room code" style="flex:1;width:auto"><button class="btn" data-o="join">Join</button></div>
+    <div id="rooms" data-k="${esc(roomsHtml())}">${roomsHtml()}</div></section>`;
+}
+const takeNick=()=>{nick=clean($('#nick')?.value||nick).slice(0,16);sv('sg-nick',nick)};
+const lobbyPres=()=>room?.presence({nick,tbl:O&&O.host?{g:'sg',code:O.code,nick,n:O.pl.length,on:1}:null}).catch(()=>{});
+const stage=(g,t)=>Math.min(3,Math.max(1,1+Math.floor((t-g.t0)/(g.ms*1000))));
+const closeAt=g=>g.t0+4*g.ms*1000;
+async function create(){
+  takeNick();const code=Math.random().toString(36).slice(2,7);
+  const r=await room.join('sg-'+code).catch(()=>null);if(!r)return flash('Could not open a room');
+  G=null;O={r,host:true,code,me:null,pl:[],k:'',title:'',seen:{}};
+  O.un=r.onPeers(ch=>{if(O&&O.r===r)hostPeers(ch.peers)},()=>{});render();
+}
+function judge(peer,t){if(!G||G.phase!=='clue'||G.ans[peer]||now()<G.t0)return false;
+  if(matches(t,O.title)){G.ans[peer]=stage(G,now());return true}G.miss[peer]=(G.miss[peer]||0)+1;return true}
+function hostPeers(ps){
+  const me=ps.find(p=>p.sameTab);if(me)O.me=me.peer;
+  const g=ps.filter(p=>!p.sameTab&&p.presence?.join===O.code).slice(0,30);
+  O.pl=[[O.me,nick],...g.map(p=>[p.peer,clean(p.presence.nick).slice(0,16)])].filter(x=>x[0]);
+  let moved=false;
+  if(G)for(const p of g){const a=p.presence.ans;if(a&&a.r===G.round&&Number.isInteger(a.n)&&a.n>(O.seen[p.peer]||0)){O.seen[p.peer]=a.n;moved=judge(p.peer,String(a.t||'').slice(0,60))||moved}}
+  if(moved)maybeClose();
+  if(moved||JSON.stringify(O.pl)!==O.k)sync();
+}
+function newRound(r){const q=question();O.title=q.title;O.seen={};
+  G={round:r,total:cfg.rounds,ms:cfg.ms,phase:'clue',clues:q.clues,t0:now()+1500,ans:{},miss:{},title:'',scores:G?.scores||{}};wake(true)}
+function maybeClose(){if(G.phase==='clue'&&(now()>=closeAt(G)||O.pl.every(p=>G.ans[p[0]])))reveal()}
+function reveal(){G.phase='reveal';G.title=O.title;G.gain={};
+  for(const [peer,s] of Object.entries(G.ans)){const name=O.pl.find(p=>p[0]===peer)?.[1];if(name){G.gain[name]=PTS[s-1];G.scores[name]=(G.scores[name]||0)+PTS[s-1]}}
+  O.pl.forEach(p=>{if(!(p[1] in G.scores))G.scores[p[1]]=0});G.revAt=now()}
+function hostAct(a){
+  if(a==='start'||a==='again'){G=null;newRound(1)}
+  else if(a==='nexth'&&G?.phase==='reveal'){if(G.round>=G.total){G.phase='end';wake(false)}else newRound(G.round+1)}
+  else if(a==='reveal'&&G?.phase==='clue')reveal();
+  else if(a==='menu')G=null;
+  sync();
+}
+function sync(){O.k=JSON.stringify(O.pl);save();
+  O.r.presence({h:1,code:O.code,now:now(),pl:O.pl,G}).catch(()=>flash('Room update failed'));
+  lobbyPres();render();
+}
+setInterval(()=>{if(O&&O.host&&G){if(G.phase==='clue'&&now()>=closeAt(G)){reveal();sync()}else if(G.phase==='reveal'&&now()-G.revAt>10000)hostAct('nexth')}},250);
+function guessSend(){const el=$('#guess'),t=clean(el?.value||'').slice(0,60);if(!O||!G||G.phase!=='clue'||!el||!el.value.trim()||now()<G.t0)return;
+  el.value='';O.n=(O.n||0)+1;O.last=t;
+  if(O.host){judge(O.me,t);maybeClose();sync()}else O.r.presence({nick,join:O.code,ans:{r:G.round,n:O.n,t}}).catch(()=>flash('Guess not sent'))}
+function fixG(g,hnow){if(!g||typeof g!=='object')return null;const off=now()-(+hnow||now()),num=o=>{const r={};if(o&&typeof o==='object')for(const k in o)r[String(k).slice(0,40)]=+o[k]|0;return r};
+  const clues=(Array.isArray(g.clues)?g.clues:[]).slice(0,3).map(c=>[clean(c?.[0]),clean(c?.[1])]);while(clues.length<3)clues.push(['?','?']);
+  const scores={},gain={};for(const [k,v] of Object.entries(num(g.scores)))scores[clean(k).slice(0,16)]=v;for(const [k,v] of Object.entries(num(g.gain)))gain[clean(k).slice(0,16)]=v;
+  return{round:+g.round|0,total:+g.total|0,ms:[7,10,15,20].includes(+g.ms)?+g.ms:10,phase:['clue','reveal','end'].includes(g.phase)?g.phase:'clue',clues,t0:(+g.t0||0)+off,ans:num(g.ans),miss:num(g.miss),title:g.title?clean(g.title):'',scores,gain}}
+async function join(code){
+  code=String(code||'').trim().toLowerCase();if(!okCode(code))return flash('Type the room code first');
+  takeNick();const r=await room.join('sg-'+code).catch(()=>null);if(!r)return flash('Could not join');
+  G=null;O={r,host:false,code,me:null,pl:[],k:'',had:false,n:0};
+  r.presence({nick,join:code}).catch(()=>{});
+  O.un=r.onPeers(ch=>{if(!O||O.r!==r)return;const me=ch.peers.find(p=>p.sameTab);if(me)O.me=me.peer;
+    const h=ch.peers.find(p=>!p.sameTab&&p.presence?.h===1&&p.presence.code===code);
+    if(!h){if(O.had){leave();flash('The host closed the room')}return}
+    const P=h.presence,k=JSON.stringify(P);if(k===O.k)return;O.k=k;O.had=true;
+    O.pl=(Array.isArray(P.pl)?P.pl:[]).slice(0,31).map(x=>[String(x?.[0]),clean(x?.[1]).slice(0,16)]);
+    const prev=G;G=fixG(P.G,P.now);
+    if(G&&prev&&prev.round===G.round){if(G.ans[O.me]&&!prev.ans[O.me])tone(880,.25);else if((G.miss[O.me]||0)>(prev.miss[O.me]||0))tone(200,.15)}
+    wake(!!G&&G.phase!=='end');render()},()=>{});
+  setTimeout(()=>{if(O&&O.r===r&&!O.had){leave();flash('No room with that code')}},9000);render();
+}
+function leave(){if(!O)return;const r=O.r;try{O.un?.();r.leave()?.catch?.(()=>{})}catch(e){}O=null;G=null;wake(false);lobbyPres();render()}
+function oRender(){
+  clearInterval(tick);
+  const top=`<div class="top"><button class="btn sm" data-o="leave">Leave</button><span class="note">Room <span class="code">${O.code}</span></span><span class="sp"></span>${G&&G.phase!=='end'?`<span class="note">Song ${G.round} of ${G.total}</span>`:''}</div>`;
+  if(!O.host&&!O.had){app.innerHTML=top+ART+`<p class="sub" style="text-align:center">Looking for room ${O.code}…</p>`;return}
+  const rows=()=>O.pl.map(p=>[p[1],G?.scores?.[p[1]]||0,G?.phase==='reveal'&&G.gain?.[p[1]]?`+${G.gain[p[1]]}`:'']);
+  if(!G){app.innerHTML=top+ART+`<section class="card"><h2>Players (${O.pl.length})</h2><div class="pp">${O.pl.map(p=>`<span>${esc(p[1])}${p[0]===O.me?' (you)':''}</span>`).join('')}</div>
+    <p class="note">${O.host?`Friends open this page, tap Everyone's phone, and join code <b class="code">${O.code}</b>.`:'Waiting for the host to start.'}</p></section>
+    ${O.host?settings(true)+'<button class="btn p wide" data-a="start">Start</button>':''}${HOW}`;return}
+  if(G.phase==='end'){const r=rows().sort((a,b)=>b[1]-a[1]);app.innerHTML=top+ART+`<p class="name">${esc(r[0]?.[0]||'')} wins!</p>${board(r)}${O.host?'<button class="btn p wide" data-a="again">Play again</button><button class="btn" data-a="menu">Back to lobby</button>':'<p class="note" style="text-align:center">Waiting for the host.</p>'}`;return}
+  const mineOk=G.ans[O.me],miss=G.miss[O.me]||0,got=O.pl.filter(p=>G.ans[p[0]]);
+  if(G.phase==='clue'){
+    const t=now(),wait=t<G.t0,s=stage(G,t),keep=document.activeElement?.id==='guess'?$('#guess').value:'';
+    app.innerHTML=top+`<p class="pts">${wait?'Get ready…':mineOk?`You got it! +${PTS[mineOk-1]}`:`Worth ${PTS[s-1]} point${s<3?'s':''} now`}</p>${clueList(G.clues,wait?0:s)}<div class="bar"><i id="br" style="width:0"></i></div>
+      ${mineOk?'':`<div class="guess"><input type="text" id="guess" placeholder="Type the song name" maxlength="60" autocomplete="off" autocapitalize="off" aria-label="Your guess" ${wait?'disabled':''}><button class="btn p" data-a="guess" ${wait?'disabled':''}>Go</button></div>`}
+      <p class="fb ${mineOk?'ok':'no'}" role="status">${mineOk?'✓ Locked in. Wait for the others.':miss?`Not it${O.last?` (“${esc(O.last)}”)`:''}. Try again!`:''}</p>
+      <section class="card"><span class="lab">${got.length} of ${O.pl.length} got it</span><div class="pp">${O.pl.map(p=>`<span class="${G.ans[p[0]]?'ok':''}">${esc(p[1])}</span>`).join('')}</div></section>
+      ${O.host?'<button class="btn sm" data-a="reveal">Reveal now</button>':''}`;
+    const gi=$('#guess');if(gi&&keep){gi.value=keep;gi.focus()}
+    let last=wait?0:s;tick=setInterval(()=>{const t=now(),k=t<G.t0?0:stage(G,t),b=$('#br');if(b)b.style.width=(t<G.t0?0:Math.min(1,(t-G.t0)/(closeAt(G)-G.t0)))*100+'%';if(k!==last){last=k;tone(520,.08);oRender()}},150);
+  }else{
+    app.innerHTML=top+`<section class="card" style="text-align:center"><p class="lab">The song is</p><p class="name">${esc(G.title||'?')}</p><p class="sub">${esc(G.clues[2][1])} · ${esc(G.clues[1][1])}</p>
+      <p class="sub">${mineOk?`You got it! +${PTS[mineOk-1]}`:"You didn't get this one."}</p></section>
+      ${board(rows())}${O.host?`<button class="btn p wide" data-a="nexth">${G.round<G.total?'Next song':'Final scores'}</button>`:'<p class="note" style="text-align:center">Next song coming up…</p>'}`;
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const a=b.dataset.o,v=b.dataset.v;
+  if(a==='create')return room&&create();
+  if(a==='join')return room&&join(v||$('#code')?.value);
+  if(a==='leave')leave();
+});
+
+window.claude?.hot?.snapshot?.(()=>({G:O?null:G}));
+const boot=d=>{if(d&&d.G)G=d.G;if(G&&!G.q)G=null;if(G&&G.phase!=='end')wake(true);render();
+  Promise.resolve((window.claude||(()=>{try{return parent!==window?parent.claude:null}catch(e){return null}})())?.use?.('room')).catch(()=>null).then(r=>{room=r||null;
+    if(room){room.presence({nick}).catch(()=>{});room.onPeers(ch=>{rooms=ch.peers.filter(p=>!p.sameTab&&p.presence?.tbl?.on&&p.presence.tbl.g==='sg'&&okCode(p.presence.tbl.code)).map(p=>({code:p.presence.tbl.code,nick:clean(p.presence.tbl.nick).slice(0,16),n:+p.presence.tbl.n||0}));
+      const el=$('#rooms'),h=roomsHtml();if(el&&el.dataset.k!==h){el.dataset.k=h;el.innerHTML=h}},()=>{})}
+    if(!O&&!G)render()})};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__g={get G(){return G},get O(){return O}};
+}
+</script>
+</body>
+</html>

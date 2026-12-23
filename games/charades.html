@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dumb charades: Tamil movies</title>
+<meta name="claude:search" content="Dumb charades with Tamil movies: one player acts out a film title without speaking while their team guesses before the timer runs out. Teams, scores, word counts and skips, on one phone or in an online room where only the actor's phone shows the movie. A big film clapperboard on a cobalt blue stage. Also called dumb C, movie charades or mime the movie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b2fc4;--bg2:#2f49e8;--deep:#101c7a;--ink:#fff;--mute:#d3dbff;--sun:#ffd23f;--ok:#3ee08f;--no:#ff5d6c;--line:#ffffff33}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(90% 60% at 50% 0,var(--bg2),var(--bg) 60%,var(--deep)) fixed var(--bg);color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:14px}
+h1{font-weight:800;font-size:clamp(38px,10vw,54px);line-height:1;margin:0;color:var(--sun)}
+h2{font-weight:800;font-size:24px;line-height:1.1;margin:0}
+p{margin:0}.sub{color:var(--mute)}.note{font-size:14px;color:var(--mute)}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sp{flex:1}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:52px;padding:0 22px;border-radius:16px;border:2px solid var(--line);background:#ffffff14;font-weight:800;font-size:18px}
+.btn.p{background:var(--sun);color:#221a00;border-color:var(--sun);box-shadow:0 6px 0 #b8900f}
+.btn.ok{background:var(--ok);color:#03301a;border-color:var(--ok);box-shadow:0 6px 0 #1f9c5d}
+.btn.no{background:var(--no);color:#fff;border-color:var(--no);box-shadow:0 6px 0 #b8303d}
+.btn.p:active,.btn.ok:active,.btn.no:active{transform:translateY(4px);box-shadow:none}
+.btn.big{width:100%;min-height:68px;font-size:23px}
+.btn.sm{min-height:44px;padding:0 16px;font-size:16px}
+.btn.ic{width:44px;padding:0;font-size:22px}
+.btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.card{background:#ffffff12;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px}
+.lab{font-weight:700;color:var(--mute);font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700;font-size:16px}
+.chip[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:18px;background:#0002;border:1px solid var(--line)}
+.tabs button{min-height:48px;border-radius:14px;border:0;background:none;font-weight:800;font-size:17px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--sun);color:#221a00}
+.team{display:flex;align-items:center;gap:10px}
+.dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #0003}
+input[type=text]{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#0003;padding:0 14px;font:inherit;font-size:17px;flex:1;width:100%}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+ol{margin:6px 0 0;padding-left:22px;color:var(--mute)}li{margin:3px 0}
+.board{display:flex;gap:8px;flex-wrap:wrap}
+.board div{flex:1 1 0;min-width:110px;border-radius:14px;padding:8px 12px;background:#0002;border:2px solid transparent;display:flex;align-items:center;gap:8px}
+.board div.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 25%,transparent)}
+.board b{margin-left:auto;font-size:24px;font-variant-numeric:tabular-nums}
+.board span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;text-align:center}
+.who{font-weight:800;font-size:clamp(28px,8vw,40px);line-height:1.05;color:var(--c,var(--sun))}
+/* clapperboard */
+.clap{width:min(70vw,300px);margin:0 auto;display:block}
+.slate{border-radius:18px;background:#14161f;border:4px solid #fff;padding:22px 16px;display:grid;gap:6px;box-shadow:0 14px 0 #0004;position:relative;margin-top:56px}
+.slate::before{content:"";position:absolute;left:-4px;right:-4px;top:-34px;height:30px;border-radius:8px 8px 0 0;background:repeating-linear-gradient(-55deg,#fff 0 22px,#14161f 22px 44px);border:4px solid #fff;transform-origin:0 100%;transform:rotate(-5deg)}
+.slate .movie{font-weight:800;font-size:clamp(32px,10vw,52px);line-height:1.02;overflow-wrap:anywhere}
+.slate .meta{color:#c9cde0}
+.slate.hid .movie{color:#ffffff30}
+.words{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.words i{font-style:normal;padding:2px 10px;border-radius:8px;background:var(--sun);color:#221a00;font-weight:800;font-size:15px}
+.timer{font-weight:800;font-size:clamp(76px,26vw,130px);line-height:1;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--no)}
+.bar{height:12px;border-radius:999px;background:#0003;overflow:hidden}.bar i{display:block;height:100%;background:var(--c,var(--sun));border-radius:inherit}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tcol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.tcol>div{border-radius:16px;padding:10px 12px;border:2px solid var(--c);display:grid;gap:6px;align-content:start;text-align:left}
+.tcol h3{margin:0;color:var(--c);font-size:19px}
+.pp{display:flex;flex-wrap:wrap;gap:6px}.pp span{padding:2px 10px;border-radius:999px;background:#ffffff1c;font-weight:700}
+.code{font-weight:800;color:var(--sun);letter-spacing:.08em}
+.res{font-weight:800;font-size:clamp(30px,9vw,44px);line-height:1.05}
+.bars{display:grid;gap:8px;text-align:left}.bars div{display:grid;grid-template-columns:7em 1fr 2.5em;gap:8px;align-items:center}
+.bars i{display:block;height:20px;border-radius:999px;background:var(--c);min-width:6px}.bars span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--deep);border:2px solid var(--sun);border-radius:999px;padding:10px 18px;font-weight:700;z-index:9;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Dumb Charades</h1><p class="sub">Loading…</p></main>
+<script>
+{
+const FILMS=[["Baashha",1995,"Rajinikanth"],["Enthiran",2010,"Rajinikanth"],["Sivaji",2007,"Rajinikanth"],["Padayappa",1999,"Rajinikanth"],["Muthu",1995,"Rajinikanth"],["Thalapathi",1991,"Rajinikanth"],["Annamalai",1992,"Rajinikanth"],["Chandramukhi",2005,"Rajinikanth"],["Kabali",2016,"Rajinikanth"],["Petta",2019,"Rajinikanth"],["Jailer",2023,"Rajinikanth"],["Vettaiyan",2024,"Rajinikanth"],
+["Nayakan",1987,"Kamal Haasan"],["Thevar Magan",1992,"Kamal Haasan"],["Indian",1996,"Kamal Haasan"],["Avvai Shanmughi",1996,"Kamal Haasan"],["Michael Madana Kama Rajan",1990,"Kamal Haasan"],["Thenali",2000,"Kamal Haasan"],["Panchathanthiram",2002,"Kamal Haasan"],["Anbe Sivam",2003,"Kamal Haasan"],["Vettaiyaadu Vilaiyaadu",2006,"Kamal Haasan"],["Dasavathaaram",2008,"Kamal Haasan"],["Vishwaroopam",2013,"Kamal Haasan"],["Vikram",2022,"Kamal Haasan"],
+["Kushi",2000,"Vijay"],["Ghilli",2004,"Vijay"],["Thirupaachi",2005,"Vijay"],["Pokkiri",2007,"Vijay"],["Thuppakki",2012,"Vijay"],["Kaththi",2014,"Vijay"],["Theri",2016,"Vijay"],["Mersal",2017,"Vijay"],["Master",2021,"Vijay"],["Leo",2023,"Vijay"],
+["Kadhal Kottai",1996,"Ajith Kumar"],["Vaali",1999,"Ajith Kumar"],["Billa",2007,"Ajith Kumar"],["Mankatha",2011,"Ajith Kumar"],["Viswasam",2019,"Ajith Kumar"],
+["Kaakha Kaakha",2003,"Suriya"],["Ghajini",2005,"Suriya"],["Vaaranam Aayiram",2008,"Suriya"],["Ayan",2009,"Suriya"],["Singam",2010,"Suriya"],["7 Aum Arivu",2011,"Suriya"],["Soorarai Pottru",2020,"Suriya"],["Jai Bhim",2021,"Suriya"],
+["Sethu",1999,"Vikram"],["Pithamagan",2003,"Vikram"],["Anniyan",2005,"Vikram"],
+["Aadukalam",2011,"Dhanush"],["3",2012,"Dhanush"],["Velaiilla Pattadhari",2014,"Dhanush"],["Maari",2015,"Dhanush"],["Vada Chennai",2018,"Dhanush"],["Asuran",2019,"Dhanush"],["Karnan",2021,"Dhanush"],
+["Mouna Ragam",1986,"Mohan"],["Roja",1992,"Arvind Swamy"],["Bombay",1995,"Arvind Swamy"],["Minsara Kanavu",1997,"Arvind Swamy"],["Gentleman",1993,"Arjun"],["Mudhalvan",1999,"Arjun"],["Kaadhalan",1994,"Prabhu Deva"],["Jeans",1998,"Prashanth"],
+["Alaipayuthey",2000,"Madhavan"],["Minnale",2001,"Madhavan"],["Vikram Vedha",2017,"Madhavan"],
+["Manmadhan",2004,"Silambarasan"],["Vinnaithaandi Varuvaayaa",2010,"Silambarasan"],["Kadhal",2004,"Bharath"],["Autograph",2004,"Cheran"],["Sandakozhi",2005,"Vishal"],
+["Paruthiveeran",2007,"Karthi"],["Kaithi",2019,"Karthi"],["Subramaniapuram",2008,"Sasikumar"],["Naadodigal",2009,"Sasikumar"],["Siva Manasula Sakthi",2009,"Jiiva"],["Ko",2011,"Jiiva"],
+["Naan Kadavul",2009,"Arya"],["Madrasapattinam",2010,"Arya"],["Boss Engira Bhaskaran",2010,"Arya"],["Sarpatta Parambarai",2021,"Arya"],
+["Pizza",2012,"Vijay Sethupathi"],["Soodhu Kavvum",2013,"Vijay Sethupathi"],["96",2018,"Vijay Sethupathi"],["Super Deluxe",2019,"Vijay Sethupathi"],["Maharaja",2024,"Vijay Sethupathi"],
+["Varuthapadatha Valibar Sangam",2013,"Sivakarthikeyan"],["Remo",2016,"Sivakarthikeyan"],["Doctor",2021,"Sivakarthikeyan"],["Amaran",2024,"Sivakarthikeyan"],
+["Thani Oruvan",2015,"Jayam Ravi"],["Comali",2019,"Jayam Ravi"],["Jigarthanda",2014,"Siddharth"],["Ratsasan",2018,"Vishnu Vishal"],["Pariyerum Perumal",2018,"Kathir"],["Love Today",2022,"Pradeep Ranganathan"],["OK Kanmani",2015,"Dulquer Salmaan"],
+["Parasakthi",1952,"Sivaji Ganesan"],["Veerapandiya Kattabomman",1959,"Sivaji Ganesan"],["Pasamalar",1961,"Sivaji Ganesan"],["Thillana Mohanambal",1968,"Sivaji Ganesan"],["Mudhal Mariyathai",1985,"Sivaji Ganesan"],
+["Nadodi Mannan",1958,"M. G. Ramachandran"],["Enga Veettu Pillai",1965,"M. G. Ramachandran"],["Anbe Vaa",1966,"M. G. Ramachandran"],["Ulagam Sutrum Valiban",1973,"M. G. Ramachandran"],["Server Sundaram",1964,"Nagesh"],
+["Mullum Malarum",1978,"Rajinikanth"],["Murattu Kaalai",1980,"Rajinikanth"],["Thillu Mullu",1981,"Rajinikanth"],["Moondru Mugam",1982,"Rajinikanth"],["Mannan",1992,"Rajinikanth"],["Ejamaan",1993,"Rajinikanth"],["Veera",1994,"Rajinikanth"],["Arunachalam",1997,"Rajinikanth"],["Baba",2002,"Rajinikanth"],["Lingaa",2014,"Rajinikanth"],["Kaala",2018,"Rajinikanth"],["2.0",2018,"Rajinikanth"],["Darbar",2020,"Rajinikanth"],
+["16 Vayathinile",1977,"Kamal Haasan"],["Sigappu Rojakkal",1978,"Kamal Haasan"],["Moondram Pirai",1982,"Kamal Haasan"],["Sakalakala Vallavan",1982,"Kamal Haasan"],["Punnagai Mannan",1986,"Kamal Haasan"],["Sathya",1988,"Kamal Haasan"],["Apoorva Sagodharargal",1989,"Kamal Haasan"],["Guna",1991,"Kamal Haasan"],["Kuruthipunal",1995,"Kamal Haasan"],["Hey Ram",2000,"Kamal Haasan"],["Virumaandi",2004,"Kamal Haasan"],["Vasool Raja MBBS",2004,"Kamal Haasan"],["Unnaipol Oruvan",2009,"Kamal Haasan"],["Papanasam",2015,"Kamal Haasan"],
+["Poove Unakkaga",1996,"Vijay"],["Kadhalukku Mariyadhai",1997,"Vijay"],["Thulladha Manamum Thullum",1999,"Vijay"],["Friends",2001,"Vijay"],["Sachein",2005,"Vijay"],["Vettaikaaran",2009,"Vijay"],["Kaavalan",2011,"Vijay"],["Velayudham",2011,"Vijay"],["Nanban",2012,"Vijay"],["Jilla",2014,"Vijay"],["Sarkar",2018,"Vijay"],["Bigil",2019,"Vijay"],["Beast",2022,"Vijay"],["Varisu",2023,"Vijay"],["The Greatest of All Time",2024,"Vijay"],
+["Aasai",1995,"Ajith Kumar"],["Amarkalam",1999,"Ajith Kumar"],["Mugavaree",2000,"Ajith Kumar"],["Dheena",2001,"Ajith Kumar"],["Citizen",2001,"Ajith Kumar"],["Varalaru",2006,"Ajith Kumar"],["Arrambam",2013,"Ajith Kumar"],["Veeram",2014,"Ajith Kumar"],["Yennai Arindhaal",2015,"Ajith Kumar"],["Vedalam",2015,"Ajith Kumar"],["Nerkonda Paarvai",2019,"Ajith Kumar"],["Valimai",2022,"Ajith Kumar"],["Thunivu",2023,"Ajith Kumar"],
+["Nandha",2001,"Suriya"],["Perazhagan",2004,"Suriya"],["Sillunu Oru Kaadhal",2006,"Suriya"],["Aadhavan",2009,"Suriya"],["Maattrraan",2012,"Suriya"],["24",2016,"Suriya"],["Kanguva",2024,"Suriya"],
+["Gemini",2002,"Vikram"],["Dhool",2003,"Vikram"],["Saamy",2003,"Vikram"],["Deiva Thirumagal",2011,"Vikram"],["I",2015,"Vikram"],["Ponniyin Selvan: I",2022,"Vikram"],["Thangalaan",2024,"Vikram"],
+["Kaadhal Kondein",2003,"Dhanush"],["Pudhupettai",2006,"Dhanush"],["Polladhavan",2007,"Dhanush"],["Yaaradi Nee Mohini",2008,"Dhanush"],["Thiruchitrambalam",2022,"Dhanush"],["Captain Miller",2024,"Dhanush"],["Raayan",2024,"Dhanush"],
+["Paiyaa",2010,"Karthi"],["Aayirathil Oruvan",2010,"Karthi"],["Siruthai",2011,"Karthi"],["Madras",2014,"Karthi"],["Theeran Adhigaaram Ondru",2017,"Karthi"],["Meiyazhagan",2024,"Karthi"],
+["Ethir Neechal",2013,"Sivakarthikeyan"],["Maan Karate",2014,"Sivakarthikeyan"],["Velaikkaran",2017,"Sivakarthikeyan"],["Don",2022,"Sivakarthikeyan"],["Maaveeran",2023,"Sivakarthikeyan"],
+["Naduvula Konjam Pakkatha Kaanom",2012,"Vijay Sethupathi"],["Naanum Rowdy Dhaan",2015,"Vijay Sethupathi"],
+["Iruvar",1997,"Mohanlal"],["Kannathil Muthamittal",2002,"Madhavan"],["Run",2002,"Madhavan"],["Thiruda Thiruda",1993,"Prashanth"],["Chinna Thambi",1991,"Prabhu"],["Karagattakaran",1989,"Ramarajan"],["Boys",2003,"Siddharth"],["Raja Rani",2013,"Arya"],["Kanchana",2011,"Raghava Lawrence"],["Thupparivaalan",2017,"Vishal"],["Aramm",2017,"Nayanthara"],["Kolamaavu Kokila",2018,"Nayanthara"],["Attakathi",2012,"Dinesh"],["Visaranai",2016,"Dinesh"],["Mandela",2021,"Yogi Babu"],["Viduthalai Part 1",2023,"Soori"],["Good Night",2023,"Manikandan"],["Lubber Pandhu",2024,"Harish Kalyan"],["Dragon",2025,"Pradeep Ranganathan"],["Tourist Family",2025,"Sasikumar"],
+["Kuruvi",2008,"Vijay"],["Villu",2009,"Vijay"],["Sura",2010,"Vijay"],["Puli",2015,"Vijay"],["Kireedam",2007,"Ajith Kumar"],["Cobra",2022,"Vikram"],["Iru Mugan",2016,"Vikram"],["Raavanan",2010,"Vikram"],["Kodi",2016,"Dhanush"],["Vaathi",2023,"Dhanush"],["Kaatru Veliyidai",2017,"Karthi"],["Japan",2023,"Karthi"],["Sardar",2022,"Karthi"],["Ayalaan",2024,"Sivakarthikeyan"],["Kaaki Sattai",2015,"Sivakarthikeyan"],["Irudhi Suttru",2016,"Madhavan"],["Maanaadu",2021,"Silambarasan"],["Teddy",2021,"Arya"],["Chennai 600028",2007,"Jai"],["Mozhi",2007,"Prithviraj"],["Aranmanai",2014,"Sundar C"],["Kaaka Muttai",2015,"Vignesh"],["Joker",2016,"Guru Somasundaram"],["Sarvam Thaala Mayam",2019,"G. V. Prakash Kumar"],["Aruvi",2017,"Aditi Balan"],["Kumki",2012,"Vikram Prabhu"],["Thamizh Padam",2010,"Shiva"],["Mookuthi Amman",2020,"RJ Balaji"],["Kanaa",2018,"Aishwarya Rajesh"],["Parking",2023,"Harish Kalyan"],["Vaazhai",2024,"Ponvel"]];
+const COLORS=['#ffd23f','#3ee08f','#ff7ab6','#7fd8ff'];
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cfg=ld('dc-cfg',{teams:['Team Rajini','Team Kamal'],secs:90,goal:5,era:'all',mode:'one',used:[]}),G=ld('dc-game',null),tick=null,lock=null,ac=null;
+const ERAS=[['all','All films',()=>true],['old','Before 2000',y=>y<2000],['new','2000 onwards',y=>y>=2000]];
+const pool=()=>FILMS.filter(f=>(ERAS.find(e=>e[0]===cfg.era)||ERAS[0])[2](f[1]));
+function pick(){const p=pool(),fresh=p.filter(f=>!(cfg.used||[]).includes(f[0])),list=fresh.length?fresh:p,f=list[Math.random()*list.length|0];cfg.used=[...(fresh.length?cfg.used||[]:[]),f[0]].slice(-150);return f}
+const save=()=>{if(O&&!O.host)return;sv('dc-cfg',cfg);sv('dc-game',O?null:G)};
+function tone(f,d,type='sine',v=.15){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const buzz=p=>{try{navigator.vibrate?.(p)}catch(e){}};
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');else if(!on&&lock){lock.release();lock=null}}catch(e){}}
+const left=()=>G.run?Math.max(0,G.ends-Date.now()):G.left;
+const words=t=>t.trim().split(/\s+/).length;
+
+// game moves (host or one phone)
+function start(){G={turn:0,scores:cfg.teams.map(()=>0),rot:cfg.teams.map(()=>0),round:1};ready();wake(true)}
+function ready(){Object.assign(G,{phase:'ready',film:pick(),skips:1,run:false,left:cfg.secs*1000,ends:0,got:false});G.actor=O?actorFor(G.turn):null}
+function act(a){
+  if(a==='start'||a==='again')start();
+  else if(a==='menu'){G=null;wake(false)}
+  else if(a==='peek'&&G.phase==='ready')G.phase='peek';
+  else if(a==='go'&&G.phase==='peek'){G.phase='act';G.run=true;G.ends=Date.now()+G.left}
+  else if(a==='skip'&&G.skips>0&&G.phase!=='done'){G.skips--;G.film=pick()}
+  else if(a==='pause'&&G.phase==='act'){if(G.run){G.left=left();G.run=false}else{G.run=true;G.ends=Date.now()+G.left}}
+  else if((a==='got'||a==='giveup'||a==='timeout')&&['ready','peek','act'].includes(G.phase)){G.left=left();G.run=false;G.phase='done';G.got=a==='got';if(G.got)G.scores[G.turn]++}
+  else if(a==='next'&&G.phase==='done'){G.rot[G.turn]++;const n=cfg.teams.length,last=G.turn===n-1;
+    if(last&&Math.max(...G.scores)>=cfg.goal&&G.scores.filter(s=>s===Math.max(...G.scores)).length===1){G.phase='win';wake(false);return}// everyone gets equal turns
+    G.turn=(G.turn+1)%n;if(!G.turn)G.round++;ready()}
+}
+const GUEST=['peek','go','skip','got','giveup','pause'];
+const commit=()=>{if(O&&O.host)sync();else{save();render()}};
+
+const board=()=>`<div class="board">${cfg.teams.map((t,i)=>`<div class="${i===G.turn&&G.phase!=='win'?'on':''}" style="--c:${COLORS[i]}"><i class="dot" style="background:${COLORS[i]}"></i><span>${esc(t)}</span><b>${G.scores[i]}</b></div>`).join('')}</div>`;
+const topbar=()=>`<div class="top">${O?`<button class="btn sm" data-o="leave">Leave</button><span class="note">Room <span class="code">${O.code}</span></span>`:''}${!O||O.host?`<button class="btn sm" data-a="menu">${O?'Lobby':'Menu'}</button>`:''}<span class="sp"></span><span class="note">Round ${G.round} · first to ${cfg.goal}</span></div>`;
+const slate=(f,show)=>`<div class="slate${show?'':' hid'}"><div class="meta">${show?`${f[1]} · ${esc(f[2])}`:'Hidden'}</div><div class="movie">${show?esc(f[0]):'? ? ?'}</div>${show?`<div class="words">${Array.from({length:words(f[0])},(_,i)=>`<i>${i+1}</i>`).join('')}</div><div class="meta">${words(f[0])} word${words(f[0])>1?'s':''}</div>`:''}</div>`;
+
+function render(){
+  clearInterval(tick);
+  if(!G)return setup();
+  const c=COLORS[G.turn],tn=esc(cfg.teams[G.turn]);
+  const isActor=!O||G.actor===O.me,ctl=!O||O.host||isActor,an=O?esc(G.actorName||'Nobody'):'';
+  let h='';
+  if(G.phase==='ready'){
+    h=`<section class="stage" style="--c:${c}"><p class="lab">${tn}'s turn</p>
+      ${O?`<p class="who">${G.actor?`${an} acts`:`Nobody on ${tn}`}</p>`:`<p class="who">Pick an actor</p><p class="sub">Actor, take the phone. Don't let your team see it.</p>`}
+      ${isActor?'<button class="btn p big" data-a="peek">Show me the movie</button>':O?`<p class="sub">${G.actor?`Waiting for ${an} to look at the movie.`:'Join that team in the lobby, or the host skips the turn.'}</p>`:''}
+      ${O&&O.host&&!isActor?'<button class="btn sm" data-a="giveup">Skip this turn</button>':''}</section>`;
+  }else if(G.phase==='peek'){
+    h=`<section class="stage" style="--c:${c}">${isActor?`<p class="lab">Your movie. Act it out, no talking!</p>${slate(G.film,1)}
+      <p class="note">Show the word count on your fingers. Tap your ear for "sounds like". Point at your eye for a movie.</p>
+      <button class="btn p big" data-a="go">Start the clock</button><button class="btn sm" data-a="skip" ${G.skips?'':'disabled'}>Skip this movie (${G.skips} left)</button>`
+      :`<p class="lab">${tn}'s turn</p><p class="who">${an} is reading the movie…</p><p class="sub">Get ready to guess. Shout out answers!</p>`}</section>`;
+  }else if(G.phase==='act'){
+    const l=left(),f=l/(cfg.secs*1000);
+    h=`<section class="stage" style="--c:${c}"><p class="lab">${O&&!isActor?`${an} is acting for ${tn}`:`${tn}, guess the movie!`}</p>
+      ${isActor?slate(G.film,O?1:G.show):''}
+      <div class="timer${l<=10000?' low':''}" id="tm" role="timer">${Math.ceil(l/1000)}</div><div class="bar"><i id="br" style="width:${f*100}%"></i></div>
+      ${ctl?`<div class="acts"><button class="btn ok big" data-a="got">Guessed it!</button><button class="btn no big" data-a="giveup">Give up</button></div>
+      <div class="top" style="justify-content:center">${!O?`<button class="btn sm" data-a="show">${G.show?'Hide movie':'Peek at movie'}</button>`:''}<button class="btn sm" data-a="pause">${G.run?'Pause':'Resume'}</button></div>`:'<p class="sub">Shout your guesses! The actor taps when you get it.</p>'}</section>`;
+    if(G.run){let ls=Math.ceil(l/1000);tick=setInterval(()=>{const l=left(),s=Math.ceil(l/1000),t=$('#tm'),b=$('#br');if(t){t.textContent=s;t.classList.toggle('low',l<=10000)}if(b)b.style.width=l/(cfg.secs*1000)*100+'%';
+      if(s!==ls){ls=s;if(s<=5&&s>0)tone(520,.08,'square',.08)}
+      if(!l){clearInterval(tick);tone(180,.6,'sawtooth',.18);buzz([300,100,300]);if(!O||O.host){act('timeout');commit()}}},100)}
+  }else if(G.phase==='done'){
+    h=`<section class="stage" style="--c:${c}"><p class="res" style="color:${G.got?'var(--ok)':'var(--no)'}">${G.got?`+1 for ${tn}!`:left()?'Given up':"Time's up!"}</p>
+      <p class="lab">The movie was</p>${slate(G.film,1)}
+      ${!O||O.host?`<button class="btn p big" data-a="next">Next team</button>`:'<p class="sub">Waiting for the host to move on.</p>'}</section>`;
+  }else{
+    const mx=Math.max(...G.scores),w=G.scores.indexOf(mx);
+    h=`<section class="stage" style="--c:${COLORS[w]}">${CLAP}<p class="res" style="color:var(--c)">${esc(cfg.teams[w])} win!</p><p class="sub">${G.round} rounds of mime.</p>
+      <div class="card bars">${cfg.teams.map((t,i)=>`<div style="--c:${COLORS[i]}"><span>${esc(t)}</span><i style="width:${G.scores[i]/Math.max(1,mx)*100}%"></i><b>${G.scores[i]}</b></div>`).join('')}</div>
+      ${!O||O.host?`<button class="btn p big" data-a="again">Play again</button><button class="btn" data-a="menu">${O?'Back to lobby':'Change teams'}</button>`:'<p class="note">Waiting for the host.</p>'}</section>`;
+    return app.innerHTML=h;
+  }
+  app.innerHTML=topbar()+board()+h;
+}
+const CLAP=`<svg class="clap" viewBox="0 0 200 150" aria-hidden="true"><g transform="rotate(-12 14 44)"><rect x="10" y="20" width="180" height="26" rx="5" fill="#14161f" stroke="#fff" stroke-width="4"/>${[0,1,2,3,4].map(i=>`<path d="M${28+i*34} 22l20 0-14 22-20 0z" fill="#fff"/>`).join('')}</g>
+  <rect x="10" y="50" width="180" height="92" rx="10" fill="#14161f" stroke="#fff" stroke-width="4"/><rect x="10" y="50" width="180" height="22" fill="#fff"/>${[0,1,2,3,4].map(i=>`<path d="M${22+i*34} 50l20 0-14 22-20 0z" fill="#14161f"/>`).join('')}
+  <path d="M24 92h152M24 118h152M100 80v52" stroke="#ffffff55" stroke-width="2"/><text x="30" y="110" fill="#ffd23f" font-family="Rubik,sans-serif" font-weight="800" font-size="16">SCENE 1</text><text x="108" y="110" fill="#fff" font-family="Rubik,sans-serif" font-weight="800" font-size="16">TAKE 1</text><circle cx="14" cy="47" r="5" fill="#ffd23f"/></svg>`;
+const teamsCard=()=>{const n=cfg.teams.length;return `<section class="card"><div class="top"><h2>Teams</h2><span class="sp"></span>
+  <button class="btn ic" data-a="n" data-v="-1" aria-label="Fewer teams" ${n<=2?'disabled':''}>−</button><b style="font-size:22px">${n}</b><button class="btn ic" data-a="n" data-v="1" aria-label="More teams" ${n>=4?'disabled':''}>+</button></div>
+  ${cfg.teams.map((t,i)=>`<div class="team"><i class="dot" style="background:${COLORS[i]}"></i><input type="text" id="tm${i}" data-i="${i}" value="${esc(t)}" maxlength="16" aria-label="Team ${i+1} name"></div>`).join('')}</section>`};
+const settingsCard=()=>`<section class="card"><span class="lab">Acting time</span><div class="seg">${[60,90,120,180].map(s=>`<button class="chip" data-a="secs" data-v="${s}" aria-pressed="${cfg.secs===s}">${s<120?s+' sec':s/60+' min'}</button>`).join('')}</div>
+  <span class="lab">Play to</span><div class="seg">${[3,5,8,12].map(s=>`<button class="chip" data-a="goal" data-v="${s}" aria-pressed="${cfg.goal===s}">${s} points</button>`).join('')}</div>
+  <span class="lab">Movies</span><div class="seg">${ERAS.map(e=>`<button class="chip" data-a="era" data-v="${e[0]}" aria-pressed="${cfg.era===e[0]}">${e[1]}</button>`).join('')}</div><p class="note">${pool().length} Tamil films in the deck.</p></section>`;
+const HOW=`<details class="card"><summary>How to play</summary><ol><li>Each turn one player from the team acts out a Tamil movie title without speaking or mouthing words.</li><li>Their team shouts guesses. Guess it before time runs out to score a point.</li><li>Classic signals: fingers for the number of words, then which word you're acting. Tap your ear for "sounds like".</li><li>One skip per turn if the movie is too hard. Every team gets the same number of turns. First past the target wins.</li><li>Online: only the actor's phone shows the movie. Everyone else sees the clock.</li></ol></details>`;
+function setup(){
+  if(O)return lobby();
+  const on=cfg.mode==='online';
+  app.innerHTML=`<header><h1>Dumb Charades</h1><p class="sub">Act out Tamil movies. No talking, no lip-reading, just drama.</p></header>${CLAP}
+  <div class="tabs" role="tablist"><button role="tab" data-a="mode" data-v="one" aria-selected="${!on}">One phone</button><button role="tab" data-a="mode" data-v="online" aria-selected="${on}">Everyone's phone</button></div>
+  ${on?onlineCard():teamsCard()+settingsCard()+'<button class="btn p big" data-a="start">Lights, camera, action</button>'}${HOW}`;
+}
+app.addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){cfg.teams[+i]=e.target.value.slice(0,16)||`Team ${+i+1}`;save()}});
+app.addEventListener('change',e=>{if(e.target.dataset.i!=null&&O&&O.host)sync()});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+  if(ac?.state==='suspended')ac.resume();
+  if(a==='show'){G.show=!G.show;return render()}
+  if(O&&!O.host){if(GUEST.includes(a))send(a);return}
+  if(a==='n'){const n=cfg.teams.length+ +v;if(n<2||n>4)return;if(+v>0)cfg.teams.push(['Team Rajini','Team Kamal','Team Vijay','Team Ajith'][n-1]);else cfg.teams.pop()}
+  else if(a==='secs')cfg.secs=+v;else if(a==='goal')cfg.goal=+v;else if(a==='era')cfg.era=v;else if(a==='mode')cfg.mode=v;
+  else act(a);
+  if(a==='got'){tone(660,.15);setTimeout(()=>tone(880,.25),120);buzz(60)}
+  commit();
+});
+
+// ---- Online rooms: host's presence holds cfg + game; guests' presence holds {nick, join, team, act}
+let room,O=null,rooms=[],home=null,nick=ld('dc-nick','');
+const clean=s=>String(s||'').replace(/[\u0000-\u001f]/g,'').trim().slice(0,16)||'Player';
+const okCode=c=>/^[a-z0-9]{3,10}$/.test(String(c));
+const int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<hi;
+function flash(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>t.hidden=true,2800)}
+const roomsHtml=()=>rooms.length?`<span class="lab">Open rooms</span><div class="seg">${rooms.map(t=>`<button class="btn sm" data-o="join" data-v="${t.code}">${esc(t.nick)}'s room · ${t.n}</button>`).join('')}</div>`:'';
+function onlineCard(){
+  if(room===undefined)return `<section class="card"><h2>Play online</h2><p class="note">Connecting…</p></section>`;
+  if(!room)return `<section class="card"><h2>Play online</h2><p class="note">Cannot reach the Semma game server. Check your internet connection and try again.</p></section>`;
+  return `<section class="card"><h2>Play online</h2><p class="note">The actor's phone shows the movie, everyone sees the clock. Act on a video call or in the same room.</p>
+    <label class="lab" for="nick">Your name</label><input type="text" id="nick" maxlength="16" value="${esc(nick)}" autocomplete="nickname">
+    <button class="btn p" data-o="create">Create a room</button>
+    <div class="top"><input type="text" id="code" placeholder="Room code" maxlength="10" autocapitalize="off" autocomplete="off" aria-label="Room code" style="width:auto"><button class="btn" data-o="join">Join</button></div>
+    <div id="rooms" data-k="${esc(roomsHtml())}">${roomsHtml()}</div></section>`;
+}
+const takeNick=()=>{nick=clean($('#nick')?.value||nick);sv('dc-nick',nick)};
+const lobbyPres=()=>room?.presence({nick,tbl:O&&O.host?{g:'dc',code:O.code,nick,n:O.pl.length,on:1}:null}).catch(()=>{});
+const myTeam=()=>{if(!O)return -1;const me=O.pl.find(p=>p[0]===O.me);return me?me[2]:-1};
+function actorFor(t){const m=O.pl.filter(p=>p[2]===t);if(!m.length)return null;const p=m[G.rot[t]%m.length];G.actorName=p[1];return p[0]}
+
+async function create(){
+  takeNick();const code=Math.random().toString(36).slice(2,7);
+  const r=await room.join('dc-'+code).catch(()=>null);if(!r)return flash('Could not open a room');
+  G=null;O={r,host:true,code,me:null,pl:[],seen:{},k:'',myT:0};
+  O.un=r.onPeers(ch=>{if(O&&O.r===r)hostPeers(ch.peers)},()=>{});render();
+}
+function hostPeers(ps){
+  const me=ps.find(p=>p.sameTab);if(me)O.me=me.peer;
+  const n=cfg.teams.length,g=ps.filter(p=>!p.sameTab&&p.presence?.join===O.code).slice(0,15);
+  O.pl=[[O.me,nick,O.myT%n],...g.map((p,i)=>[p.peer,clean(p.presence.nick),int(p.presence.team,0,n)?p.presence.team:(i+1)%n])].filter(x=>x[0]);
+  let moved=false;
+  for(const p of g){const a=p.presence.act;if(!a||!(+a.n>(O.seen[p.peer]||0)))continue;O.seen[p.peer]=+a.n;
+    if(G&&GUEST.includes(a.a)&&G.actor===p.peer){act(a.a);moved=true}}
+  if(G&&G.phase==='ready'&&!O.pl.some(p=>p[0]===G.actor)){const was=G.actor;G.actor=actorFor(G.turn);if(G.actor!==was)moved=true}// actor left or team filled
+  if(moved||JSON.stringify(O.pl)!==O.k)sync();
+}
+function sync(){O.pl.forEach(p=>p[2]%=cfg.teams.length);O.k=JSON.stringify(O.pl);save();
+  O.r.presence({h:1,code:O.code,now:Date.now(),pl:O.pl,cfg:{teams:cfg.teams,secs:cfg.secs,goal:cfg.goal},G}).catch(()=>flash('Room update failed'));
+  lobbyPres();render();
+}
+function send(a){O.n=(O.n||0)+1;O.r.presence({act:{n:O.n,a}}).catch(()=>flash('Not sent, try again'))}
+function fixCfg(c){c=c&&typeof c==='object'?c:{};const t=(Array.isArray(c.teams)?c.teams:[]).slice(0,4).map(clean);while(t.length<2)t.push('Team '+(t.length+1));
+  return{teams:t,secs:[60,90,120,180].includes(c.secs)?c.secs:90,goal:int(c.goal,1,100)?c.goal:5,era:'all',mode:'online',used:[]}}
+function fixG(g,now){// untrusted: keep the expected shape, move the clock onto this phone
+  if(!g||typeof g!=='object')return null;const n=cfg.teams.length,f=Array.isArray(g.film)?g.film:[];
+  return{turn:int(g.turn,0,n)?g.turn:0,scores:cfg.teams.map((_,i)=>Math.max(0,+g.scores?.[i]|0)),rot:cfg.teams.map(()=>0),round:Math.max(1,+g.round|0),
+    phase:['ready','peek','act','done','win'].includes(g.phase)?g.phase:'ready',film:[String(f[0]||'?'),+f[1]||0,String(f[2]||'')],skips:+g.skips|0,
+    actor:g.actor==null?null:String(g.actor),actorName:clean(g.actorName),got:!!g.got,run:!!g.run,ends:Date.now()+Math.max(0,(+g.ends||0)-(+now||0)),left:Math.max(0,+g.left||0)};
+}
+async function join(code){
+  code=String(code||'').trim().toLowerCase();if(!okCode(code))return flash('Type the room code first');
+  takeNick();const r=await room.join('dc-'+code).catch(()=>null);if(!r)return flash('Could not join');
+  home={cfg};G=null;O={r,host:false,code,me:null,pl:[],k:'',had:false,n:0};
+  r.presence({nick,join:code}).catch(()=>{});
+  O.un=r.onPeers(ch=>{if(!O||O.r!==r)return;const me=ch.peers.find(p=>p.sameTab);if(me)O.me=me.peer;
+    const h=ch.peers.find(p=>!p.sameTab&&p.presence?.h===1&&p.presence.code===code);
+    if(!h){if(O.had){leave();flash('The host closed the room')}return}
+    const P=h.presence,k=JSON.stringify(P);if(k===O.k)return;O.k=k;O.had=true;
+    const was=G&&G.phase+G.turn;cfg=fixCfg(P.cfg);const n=cfg.teams.length;
+    O.pl=(Array.isArray(P.pl)?P.pl:[]).slice(0,16).map(x=>[String(x?.[0]),clean(x?.[1]),int(x?.[2],0,n)?x[2]:0]);
+    G=fixG(P.G,P.now);
+    if(G&&G.phase+G.turn!==was){if(G.phase==='done'&&G.got)tone(880,.25);if(G.phase==='ready'&&G.actor===O.me){buzz([100,60,100]);tone(700,.2)}}
+    wake(!!G&&G.phase!=='win');render()},()=>{});
+  setTimeout(()=>{if(O&&O.r===r&&!O.had){leave();flash('No room with that code')}},9000);render();
+}
+function leave(){if(!O)return;const r=O.r,host=O.host;try{O.un?.();r.leave()?.catch?.(()=>{})}catch(e){}O=null;if(!host&&home)cfg=home.cfg;G=null;home=null;wake(false);lobbyPres();render()}
+function lobby(){
+  const top=`<div class="top"><button class="btn sm" data-o="leave">Leave</button><span class="sp"></span><span class="note">Room code</span><span class="code" style="font-size:24px">${O.code}</span></div>`;
+  if(!O.host&&!O.had){app.innerHTML=top+`<section class="stage">${CLAP}<p class="sub">Looking for room ${O.code}…</p></section>`;return}
+  const mt=myTeam();
+  app.innerHTML=top+`<section class="card"><h2>Pick your team</h2>
+    <div class="tcol">${cfg.teams.map((t,i)=>`<div style="--c:${COLORS[i]}"><h3>${esc(t)}</h3><div class="pp">${O.pl.filter(p=>p[2]===i).map(p=>`<span>${esc(p[1])}${p[0]===O.me?' (you)':''}</span>`).join('')||'<span class="note">Nobody yet</span>'}</div>
+      ${mt===i?'<span class="note">You are here</span>':`<button class="btn sm" data-o="team" data-v="${i}">Join ${esc(t)}</button>`}</div>`).join('')}</div>
+    <p class="note">${O.host?`Friends open this page, tap Everyone's phone, and join code <b class="code">${O.code}</b>. Teams take turns; actors rotate within each team.`:'Waiting for the host to start.'}</p></section>
+    ${O.host?teamsCard()+settingsCard()+'<button class="btn p big" data-a="start">Lights, camera, action</button>':''}`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const a=b.dataset.o,v=b.dataset.v;
+  if(a==='create')return room&&create();
+  if(a==='join')return room&&join(v||$('#code')?.value);
+  if(!O)return;
+  if(a==='leave')leave();
+  else if(a==='team'){const t=+v;if(O.host){O.myT=t;const me=O.pl.find(p=>p[0]===O.me);if(me)me[2]=t;sync()}else O.r.presence({team:t}).catch(()=>{})}
+});
+
+window.claude?.hot?.snapshot?.(()=>({G:O?null:G}));
+const boot=d=>{if(d&&d.G)G=d.G;if(G&&G.run){G.left=left();G.run=false}if(G&&G.scores?.length!==cfg.teams.length)G=null;if(G&&G.phase!=='win')wake(true);render();
+  Promise.resolve((window.claude||(()=>{try{return parent!==window?parent.claude:null}catch(e){return null}})())?.use?.('room')).catch(()=>null).then(r=>{room=r||null;
+    if(room){room.presence({nick}).catch(()=>{});room.onPeers(ch=>{rooms=ch.peers.filter(p=>!p.sameTab&&p.presence?.tbl?.on&&p.presence.tbl.g==='dc'&&okCode(p.presence.tbl.code)).map(p=>({code:p.presence.tbl.code,nick:clean(p.presence.tbl.nick),n:+p.presence.tbl.n||0}));
+      const el=$('#rooms'),h=roomsHtml();if(el&&el.dataset.k!==h){el.dataset.k=h;el.innerHTML=h}},()=>{})}
+    if(!O&&!G)render()})};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+window.__a={get G(){return G},get O(){return O},get cfg(){return cfg}};
+}
+</script>
+</body>
+</html>

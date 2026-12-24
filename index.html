@@ -289,16 +289,16 @@ const PNAME={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'};
 /* ================= GADHA ================= */
 function gStart(S){
   const act=range(4).filter(i=>S.hands[i].length);
-  if(act.length<=1){S.over={l:act.length?act[0]:-1};if(S.over.l>=0&&S.aces)S.aces[S.over.l]=Math.min(4,S.aces[S.over.l]+1);return}
+  if(act.length<=1){S.over={l:act.length?act[0]:-1};if(S.over.l>=0&&S.aces){S.aces[S.over.l]=Math.min(4,S.aces[S.over.l]+1);S.spade=S.over.l}return}
   let li=S.leader;while(!S.hands[li].length)li=(li+1)%4;
   S.order=[];for(let k=0;k<4;k++){const p=(li+k)%4;if(S.hands[p].length)S.order.push(p)}
   S.trick=[];S.led=null;S.broke=false;S.turn=S.order[0];
 }
 function gOpts(S,p){const h=S.hands[p];if(!S.led)return S.first?h.filter(c=>c==='sA'):h.slice();const f=h.filter(c=>c[0]===S.led);return f.length?f:h.slice()}
-const ACES=['<span>A♠</span>','<span>A♣</span>','<span class="rd">A♥</span>','<span class="rd">A♦</span>'],aceTag=(S,p)=>S.aces?.[p]?` · <b class="aces">${ACES.slice(0,S.aces[p]).join('')}</b>`:'';
+const ACES=['<span>A♠</span>','<span>A♣</span>','<span class="rd">A♥</span>','<span class="rd">A♦</span>'],aceOf=(S,p)=>(S.spade===p?[ACES[0]]:[]).concat(ACES.slice(1,S.aces?.[p]||0)),aceTag=(S,p)=>aceOf(S,p).length?` · <b class="aces">${aceOf(S,p).join('')}</b>`:'';
 const Gadha={title:'Ass',seats:[4,4],
   desc:'Follow suit, dodge the thulla, and don\'t be the last one holding cards. Every loss earns you an ace.',
-  rules:'<ul><li>All 52 cards are dealt to 4 players. Whoever holds the A♠ leads it. From the second game on, the last game\'s loser is given the A♠ and starts.</li><li>Follow the suit that was led if you can. If everyone follows, the cards are thrown away and the highest card leads next.</li><li>If you cannot follow, play any card: a <b>thulla</b>. The round stops and the player with the highest card of the led suit picks up every card played.</li><li>Empty your hand to be safe. The last player holding cards loses and takes an ace: <b>A♠</b> the first time, then <b>A♣</b>, <b>A♥</b> and <b>A♦</b>. Collect all four and you\'re the complete <b>Ass</b>; then the aces start over.</li></ul>',
+  rules:'<ul><li>All 52 cards are dealt to 4 players. Whoever holds the A♠ leads it. From the second game on, the last game\'s loser is given the A♠ and starts.</li><li>Follow the suit that was led if you can. If everyone follows, the cards are thrown away and the highest card leads next.</li><li>If you cannot follow, play any card: a <b>thulla</b>. The round stops and the player with the highest card of the led suit picks up every card played.</li><li>Empty your hand to be safe. The last player holding cards loses and takes an ace: <b>A♠</b> the first time, then <b>A♣</b>, <b>A♥</b> and <b>A♦</b> if they keep losing. There is only one A♠: it always moves to the newest loser, while the other aces stay. Collect all four and you\'re the complete <b>Ass</b>; then the aces start over.</li></ul>',
   init(){const d=deck(),S={hands:[],safe:[],first:true,wait:0,msg:null,aces:[0,0,0,0],void:[[],[],[],[]],gone:{s:0,h:0,d:0,c:0}};for(let i=0;i<4;i++)S.hands.push(sortH(d.slice(i*13,i*13+13)));S.leader=S.hands.findIndex(h=>h.includes('sA'));gStart(S);return S},
   need:S=>S.over||S.wait?-1:S.turn,
   act(S,p,a){if(!a||p!==Gadha.need(S)||!gOpts(S,p).includes(a.c))return false;
@@ -328,13 +328,13 @@ const Gadha={title:'Ass',seats:[4,4],
       seat:p=>{const n=S.hands[p].length;return{sub:(n?`${n} cards`:'Safe')+aceTag(S,p),x:n?backs(n):'',on:need===p,out:!n}},
       center:S.trick.length?S.trick.map(([p,c],i)=>{const q=toward(p);return `<div class="tc" style="left:${q.x}%;top:${q.y}%">${card(c,{cls:'md'+(i===S.trick.length-1?' in':''),st:`--fx:${q.fx}%;--fy:${q.fy}%`})}</div>`}).join(''):`<div class="mid"><span class="hint">${S.msg&&S.msg.k==='clean'?'Clean round':'The table is clear'}</span></div>`,
       hand:me>=0?rows(S.hands[me].map(c=>card(c,opts?(opts.includes(c)?{a:'play'}:{cls:'dim'}):{})),.5):''}},
-  carry(o,S){if(o.aces&&Math.max(...o.aces)<4)S.aces=o.aces.slice();// aces stay with players from game to game until someone has all four
+  carry(o,S){if(o.aces&&Math.max(...o.aces)<4){S.aces=o.aces.slice();S.spade=o.spade}// aces stay with players from game to game until someone has all four
     const l=o.over?.l;if(!(l>=0))return;// last game's loser is dealt the A♠, so they start the next game
     const f=S.hands.findIndex(x=>x.includes('sA'));if(f!==l){const i=Math.random()*13|0,c=S.hands[l][i];S.hands[l][i]='sA';S.hands[f][S.hands[f].indexOf('sA')]=c;sortH(S.hands[l]);sortH(S.hands[f])}
     S.leader=l;gStart(S)},
   over(S,me){const l=S.over.l,k=l>=0?S.aces?.[l]||0:0;
-    return{win:l!==me,title:l<0?'No Ass this time!':k>=4?(l===me?'You\'re the complete Ass!':`${nm(l)} is the complete Ass!`):l===me?`You get the ${['A♠','A♣','A♥','A♦'][k-1]}`:`${nm(l)} gets the ${['A♠','A♣','A♥','A♦'][k-1]}`,
-      body:`<div class="acebig">${ACES.slice(0,k).join('')}</div>${k>=4?'<p style="text-align:center">All four aces! Everyone starts fresh next game.</p>':''}<p>Order of escape: ${S.safe.map(nm).join(', ')||'none'}.</p><p>Aces so far: ${range(4).map(p=>`${esc(nm(p))} ${S.aces?.[p]?`<b class="aces">${ACES.slice(0,S.aces[p]).join('')}</b>`:'none'}`).join(' · ')}</p>`}}
+    return{win:l!==me,title:l<0?'No Ass this time!':k>=4?(l===me?'You\'re the complete Ass!':`${nm(l)} is the complete Ass!`):`${l===me?'You get':nm(l)+' gets'} the A♠${k>1?' and the '+['A♠','A♣','A♥','A♦'][k-1]:''}`,
+      body:`<div class="acebig">${aceOf(S,l).join('')}</div>${k>=4?'<p style="text-align:center">All four aces! Everyone starts fresh next game.</p>':''}<p>Order of escape: ${S.safe.map(nm).join(', ')||'none'}.</p><p>Aces so far: ${range(4).map(p=>`${esc(nm(p))} ${aceOf(S,p).length?`<b class="aces">${aceOf(S,p).join('')}</b>`:'none'}`).join(' · ')}</p>`}}
 };
 
 /* ================= RUMMY ================= */

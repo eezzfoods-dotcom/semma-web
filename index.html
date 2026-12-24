@@ -60,17 +60,18 @@ button.seat{cursor:pointer}button.seat .ring{animation:glow .7s infinite alterna
 .pot{display:flex;align-items:center;gap:8px;font:400 22px Marcellus,serif;color:var(--gold);width:100%;justify-content:center}
 .stack{position:relative;width:34px;height:30px}.stack i{position:absolute;left:0;width:34px;height:10px;border-radius:50%;background:#d62839;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #7a0d18}.stack i:nth-child(2n){background:#1f3d8f}
 /* cards */
-.card{--w:var(--cw);width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.1);background:linear-gradient(165deg,#fffdf8,#ece4d2);box-shadow:inset 0 1px 0 #fff,0 0 0 1px #0000002b,0 6px 14px #0009;position:relative;color:#15151c;flex:none;border:0;padding:0;font:900 max(11px,calc(var(--w)*.34))/1 Outfit,sans-serif;display:block;transition:transform .16s;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.card{--w:var(--cw);width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.1);background:linear-gradient(165deg,#fffdf8,#ece4d2);box-shadow:inset 0 1px 0 #fff,0 0 0 1px #0000002b,0 6px 14px #0009;position:relative;color:#15151c;flex:none;border:0;padding:0;font:700 max(10px,calc(var(--w)*.25))/1 Outfit,sans-serif;display:block;transition:transform .16s;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 .card.red{color:#cc1230}
-.card .ix{position:absolute;left:5%;top:4%;display:flex;flex-direction:column;align-items:center;width:1.05em;letter-spacing:-.07em}
-.card .ix i{font-style:normal;font-size:.8em;margin-top:.06em;letter-spacing:0}
+.card .ix{position:absolute;left:4%;top:4%;display:flex;flex-direction:column;align-items:center;width:18%;letter-spacing:0}
+.ix .ten{display:inline-block;transform:scaleX(.78);letter-spacing:-.04em;white-space:nowrap}
+.card .ix i{font-style:normal;font-size:.78em;margin-top:.1em;letter-spacing:0}
 .card .ix.b{left:auto;top:auto;right:6%;bottom:5%;transform:rotate(180deg)}
-.pips{position:absolute;inset:22% 31% 22% 35%}
-.pips i{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:calc(var(--w)*.21);line-height:1}
+.pips{position:absolute;inset:17% 34%}
+.pips i{position:absolute;transform:translate(-50%,-50%);font-style:normal;font-size:calc(var(--w)*.16);line-height:1}
 .pips i.f{transform:translate(-50%,-50%) rotate(180deg)}
 .ace{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--w)*.6);line-height:1}
 .ace.sp{font-size:calc(var(--w)*.8);text-shadow:0 0 0 #000,0 3px 0 #0002}
-.face{position:absolute;inset:20% 22% 20% 26%;width:52%;height:60%}
+.face{position:absolute;inset:14% 23%;width:54%;height:72%}
 .back{background:radial-gradient(circle at 50% 50%,#f3d27a 0 8%,#0000 9%),radial-gradient(circle at 50% 50%,#0000 0 17%,#f3d27a88 18% 19%,#0000 20%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M6 0L12 6L6 12L0 6Z' fill='none' stroke='%23f3d27a' stroke-opacity='.5'/%3E%3C/svg%3E"),linear-gradient(160deg,#c22f42,#7d0f1e)!important;background-size:auto,auto,10px 10px,auto!important;box-shadow:inset 0 0 0 calc(var(--w)*.05) #fffc,inset 0 0 0 calc(var(--w)*.075) #e9c46a,0 6px 14px #0009}
 .md{--w:calc(var(--cw)*.88)}.sm{--w:calc(var(--cw)*.46)}
 .slot{display:block;width:calc(var(--cw)*.88);height:calc(var(--cw)*1.25);border-radius:9px;border:2px dashed #ffffff40}
@@ -253,7 +254,7 @@ function card(c,o={}){
   if(c==='jj')return `<${tag}${ty} class="${cls}"${a}${st} style="color:#6e3b8f" aria-label="Joker"><span class="ix">J<i>★</i></span>${JOKER}<span class="ix b">J<i>★</i></span></${tag}>`;
   const {s,r}=P(c),R=RN(r),S=SYM[s],red=s==='h'||s==='d';
   const mid=r===1?`<span class="ace${s==='s'?' sp':''}">${S}</span>`:r>10?face(r,s):`<span class="pips">${PIP[r].map(([x,y])=>`<i style="left:${x}%;top:${y}%"${y>50?' class="f"':''}>${S}</i>`).join('')}</span>`;
-  return `<${tag}${ty} class="${cls}${red?' red':''}"${a}${st} aria-label="${R} of ${SN[s]}"><span class="ix">${R}<i>${S}</i></span>${mid}<span class="ix b">${R}<i>${S}</i></span></${tag}>`;
+  return `<${tag}${ty} class="${cls}${red?' red':''}"${a}${st} aria-label="${R} of ${SN[s]}"><span class="ix">${R==='10'?'<span class="ten">10</span>':R}<i>${S}</i></span>${mid}<span class="ix b">${R==='10'?'<span class="ten">10</span>':R}<i>${S}</i></span></${tag}>`;
 }
 const AV=[{bg:'#e9c46a',skin:'#c98b5a',hair:'#1b120c',shirt:'#264653',h:0},{bg:'#f4a261',skin:'#e8b48a',hair:'#3b1f12',shirt:'#9b2242',h:1},{bg:'#8ecae6',skin:'#a86b43',hair:'#111',shirt:'#2a9d8f',h:2},{bg:'#cdb4db',skin:'#f1c59a',hair:'#5a2e14',shirt:'#6a4c93',h:1},{bg:'#b7e4c7',skin:'#8d5a3b',hair:'#222',shirt:'#d62839',h:3},{bg:'#ffd6a5',skin:'#d9a27a',hair:'#6b3a1a',shirt:'#1f3d8f',h:2}];
 const HAIR=['M12 16Q12 8 20 8Q28 8 28 16Q24 11 12 16Z','M11 24Q9 8 20 8Q31 8 29 24L27 24Q27 12 20 12Q13 12 13 24Z','M12 15Q14 7 22 8Q29 9 28 15Q22 10 12 15Z','M12 17Q11 9 20 8Q29 9 28 17Q26 12 20 12Q14 12 12 17Z'];
